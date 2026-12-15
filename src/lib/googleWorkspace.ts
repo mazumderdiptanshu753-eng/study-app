@@ -26,7 +26,7 @@ GMAIL_SCOPES.forEach(scope => provider.addScope(scope));
 provider.setCustomParameters({
   prompt: "consent",
   access_type: "offline",
-  login_hint: "studyhub2026admin@gmail.com"
+  login_hint: "mazumderdiptanshu753@gmail.com"
 });
 
 // In-memory token cache (Do NOT store in localStorage per security guidelines)
@@ -79,7 +79,7 @@ export const workspaceLogout = async () => {
   cachedAccessToken = null;
 };
 
-export const OFFICIAL_ADMIN_SENDER_EMAIL = "studyhub2026admin@gmail.com";
+export const OFFICIAL_ADMIN_SENDER_EMAIL = "mazumderdiptanshu753@gmail.com";
 
 // UTF-8 Base64URL encoder for RFC 2822 email format
 function encodeBase64UrlEmail(to: string, from: string, subject: string, htmlBody: string): string {
@@ -113,7 +113,7 @@ export async function sendStudentApprovalGmail(
   password?: string,
   courseOrExam?: string
 ): Promise<{ success: boolean; messageId?: string }> {
-  // Always send official approval emails from studyhub2026admin@gmail.com
+  // Always send official approval emails from mazumderdiptanshu753@gmail.com
   const senderEmail = OFFICIAL_ADMIN_SENDER_EMAIL;
   const subject = "Welcome to Study Hub! Your Account Has Been Approved 🎉";
   const appOrigin = typeof window !== "undefined" ? window.location.origin : "https://studyhub.edu";

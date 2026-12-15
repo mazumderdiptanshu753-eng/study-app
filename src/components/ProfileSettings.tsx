@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion } from "motion/react";
-import { Save, X, LogOut, Cpu, Trash2 } from "lucide-react";
+import { Save, X, LogOut, Cpu, Trash2, Lock, Eye, EyeOff } from "lucide-react";
 import { StudentProfile } from "../types";
 import { Language, TRANSLATIONS } from "../lib/translations";
 import { ThemeId, THEMES } from "../lib/themes";
@@ -40,16 +40,20 @@ export default function ProfileSettings({
   const [age, setAge] = useState(profile.age || "");
   const [institution, setInstitution] = useState(profile.institution || "");
   const [avatarUrl, setAvatarUrl] = useState(profile.avatarUrl || "🎓");
+  const [newPassword, setNewPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
   const handleSave = () => {
     setIsSaving(true);
+    const trimmedNewPassword = newPassword.trim();
     onUpdate({
       ...profile,
       fullName,
       age,
       institution,
-      avatarUrl
+      avatarUrl,
+      password: trimmedNewPassword || profile.password
     });
     setIsSaving(false);
     onClose();
@@ -162,6 +166,29 @@ export default function ProfileSettings({
               onChange={(e) => setInstitution(e.target.value)}
               className={`w-full p-2.5 rounded-xl border ${theme.borderCard} ${theme.bgPage} text-xs font-bold`}
             />
+          </div>
+          <div className="space-y-1">
+            <label className={`text-xs font-bold ${theme.textHeading} flex items-center gap-1.5`}>
+              <Lock className="h-3.5 w-3.5 text-indigo-500" />
+              {lang === "bn" ? "নতুন পাসওয়ার্ড (ঐচ্ছিক)" : "New Password (Optional)"}
+            </label>
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder={lang === "bn" ? "পরিবর্তন করতে চাইলে লিখুন..." : "Leave blank to keep current password"}
+                className={`w-full p-2.5 pr-9 rounded-xl border ${theme.borderCard} ${theme.bgPage} text-xs font-bold`}
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-500 cursor-pointer"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+              </button>
+            </div>
           </div>
           
           <div className="space-y-1">

@@ -23,7 +23,8 @@ import {
   Award,
   ChevronUp,
   BookMarked,
-  Search
+  Search,
+  HardDrive
 } from "lucide-react";
 import GlobalSearchModal from "./components/GlobalSearchModal";
 import Dashboard from "./components/Dashboard";
@@ -58,6 +59,9 @@ import ProfileSettings from "./components/ProfileSettings";
 import ServerWakeOverlay from "./components/ServerWakeOverlay";
 import AppUpdateOverlay from "./components/AppUpdateOverlay";
 import OfflineIndicator from "./components/OfflineIndicator";
+import OfflineVault from "./components/OfflineVault";
+import StudyRooms from "./components/StudyRooms";
+import PWAInstallButton from "./components/PWAInstallButton";
 import UserManualModal from "./components/UserManualModal";
 import { StudyNote, UserStats, Subject, GradeLevel, StudentProfile, isPermanentAdmin } from "./types";
 import { Language, TRANSLATIONS } from "./lib/translations";
@@ -81,50 +85,15 @@ export default function App() {
 
   const t = TRANSLATIONS[lang];
 
-  // Users State containing all registered members
+  // Clear any stale pre-reserved browser login data once
   const [users, setUsers] = useState<StudentProfile[]>(() => {
-    const local = localStorage.getItem("registered_users");
-    if (local) {
-      try {
-        let parsed = JSON.parse(local);
-        if (Array.isArray(parsed) && parsed.length > 0) {
-          parsed = parsed.filter((u: any) => (u?.email || "").trim().toLowerCase() !== "mazumderdiptanshu753@gmail.com");
-          localStorage.setItem("registered_users", JSON.stringify(parsed));
-          return parsed;
-        }
-      } catch (e) {
-        // ignore
-      }
+    if (localStorage.getItem("prereserved_login_cleared_v1") !== "true") {
+      localStorage.removeItem("student_profile");
+      localStorage.removeItem("registered_users");
+      localStorage.setItem("prereserved_login_cleared_v1", "true");
     }
-    const preloaded: StudentProfile[] = [
-      {
-        fullName: "Study Hub Official Admin",
-        email: "studyhub2026admin@gmail.com",
-        age: "24",
-        institution: "Study Hub Official Administration",
-        grade: "High School",
-        preferredSubject: "Mathematics",
-        registeredAt: "2026-01-01T00:00:00.000Z",
-        avatarUrl: "👑",
-        role: "Admin"
-      },
-      {
-        fullName: "Anwit Chaki",
-        email: "anwitchaki@gmail.com",
-        age: "20",
-        institution: "Birnagar",
-        grade: "High School",
-        preferredSubject: "Mathematics",
-        registeredAt: "2026-11-06T12:57:48.121Z",
-        avatarUrl: "👑",
-        role: "Admin"
-      }
-    ];
-    localStorage.setItem("registered_users", JSON.stringify(preloaded));
-    return preloaded;
+    return [];
   });
-
-  
 
   const [profile, setProfile] = useState<StudentProfile | null>(() => {
     const local = localStorage.getItem("student_profile");
@@ -157,7 +126,7 @@ export default function App() {
   const [hasStartedWelcome, setHasStartedWelcome] = useState<boolean>(() => {
     return localStorage.getItem("has_started_welcome") === "true";
   });
-  const [currentTab, _setCurrentTab] = useState<"dashboard" | "notes" | "chat" | "aiAssistant" | "videos" | "admin" | "gk" | "forum" | "liveClasses" | "govtJobNotes" | "profile" | "school" | "btech" | "diploma">(() => {
+  const [currentTab, _setCurrentTab] = useState<"dashboard" | "notes" | "chat" | "aiAssistant" | "videos" | "admin" | "gk" | "forum" | "liveClasses" | "govtJobNotes" | "profile" | "school" | "btech" | "diploma" | "offlineVault" | "studyRooms">(() => {
     return (localStorage.getItem("current_tab") as any) || "dashboard";
   });
   const [isPageLoading, setIsPageLoading] = useState(false);
@@ -358,30 +327,20 @@ export default function App() {
                 alert(lang === "bn" ? "আপনার অ্যাকাউন্টটি অ্যাডমিন দ্বারা সাসপেন্ড করা হয়েছে।" : "Your account has been suspended by the admin.");
                 return;
               }
-              if (matched.role !== profile.role || matched.avatarUrl !== profile.avatarUrl) {
-                const updatedProfile = { ...profile, role: matched.role, avatarUrl: matched.avatarUrl };
+              if (matched.role !== profile.role || matched.avatarUrl !== profile.avatarUrl || (matched.password && matched.password !== profile.password)) {
+                const updatedProfile = {
+                  ...profile,
+                  role: matched.role,
+                  avatarUrl: matched.avatarUrl,
+                  password: matched.password || profile.password
+                };
                 setProfile(updatedProfile);
                 localStorage.setItem("student_profile", JSON.stringify(updatedProfile));
               }
-            } else {
-              // User exists locally in profile, but not in database yet. Post profile to backend to ensure DB is in sync.
-              // NEVER LOGOUT OR ERASE PROFILE HERE!
-              try {
-                const regRes = await safeFetch("/api/users", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify(profile)
-                }, 2, 1000);
-                if (regRes.ok) {
-                  const updatedUsersList = await regRes.json();
-                  if (Array.isArray(updatedUsersList) && updatedUsersList.length > 0) {
-                    setUsers(updatedUsersList);
-                    localStorage.setItem("registered_users", JSON.stringify(updatedUsersList));
-                  }
-                }
-              } catch (err) {
-                console.error("Failed to sync user profile in database:", err);
-              }
+            } else if (!isPermanentAdmin(profile.email)) {
+              // Account no longer exists in backend DB (deleted/cleared) -> clear local session
+              setProfile(null);
+              localStorage.removeItem("student_profile");
             }
           }
         }
@@ -462,7 +421,7 @@ export default function App() {
     }
   };
 
-  const setCurrentTab = (tab: "dashboard" | "notes" | "chat" | "aiAssistant" | "videos" | "admin" | "gk" | "forum" | "liveClasses" | "govtJobNotes" | "profile" | "school" | "btech" | "diploma") => {
+  const setCurrentTab = (tab: "dashboard" | "notes" | "chat" | "aiAssistant" | "videos" | "admin" | "gk" | "forum" | "liveClasses" | "govtJobNotes" | "profile" | "school" | "btech" | "diploma" | "offlineVault" | "studyRooms") => {
     _setCurrentTab(tab);
     localStorage.setItem("current_tab", tab);
     // Automatically scroll to the top of our main scroll container on tab switches
@@ -1051,12 +1010,14 @@ export default function App() {
 
                 {[
                   { id: "dashboard", labelEn: "Dashboard", labelBn: "ড্যাশবোর্ড", icon: GraduationCap },
+                  { id: "studyRooms", labelEn: "Study Rooms", labelBn: "স্টাডি রুমস", icon: Users },
+                  { id: "offlineVault", labelEn: "Offline Library", labelBn: "অফলাইন লাইব্রেরি", icon: HardDrive },
                   { id: "school", labelEn: "School Academy", labelBn: "স্কুল একাডেমি", icon: BookMarked },
                   { id: "diploma", labelEn: "Polytechnic Diploma", labelBn: "ডিপ্লোমা কর্নার", icon: Laptop },
                   { id: "notes", labelEn: "Study Notes", labelBn: "অধ্যয়ন নোটস", icon: BookOpen },
                   { id: "chat", labelEn: "Support Chat", labelBn: "শিক্ষক চ্যাট", icon: MessageSquare },
                   { id: "liveClasses", labelEn: "Live Lectures", labelBn: "লাইভ ক্লাস", icon: Radio },
-                  { id: "forum", labelEn: "Discussion Forum", labelBn: "ফোরাম বোর্ড", icon: Users },
+                  { id: "forum", labelEn: "Discussion Forum", labelBn: "ফোরাম বোর্ড", icon: MessageSquareShare },
                   { id: "videos", labelEn: "Video Library", labelBn: "ভিডিও পোর্টাল", icon: Video },
                   { id: "gk", labelEn: "Job Prep & GK", labelBn: "চাকরির খবর ও জিকে", icon: Award },
                 ].map((item) => {
@@ -1168,6 +1129,9 @@ export default function App() {
                   </div>
                 </div>
 
+                {/* PWA Install Prompt Button (hides when already installed) */}
+                <PWAInstallButton lang={lang} compact className="w-full" />
+
                 {/* User Manual Button */}
                 <button
                   type="button"
@@ -1217,6 +1181,15 @@ export default function App() {
                     <Search className="w-3.5 h-3.5 text-indigo-500" />
                   </button>
 
+                  {/* Offline Library Mobile Shortcut */}
+                  <button
+                    onClick={() => setCurrentTab("offlineVault")}
+                    className="flex items-center justify-center h-8 w-8 rounded-xl bg-white border border-indigo-200/80 text-teal-600 transition-all cursor-pointer active:scale-95 shadow-3xs"
+                    title={lang === "bn" ? "অফলাইন লাইব্রেরি" : "Offline Library"}
+                  >
+                    <HardDrive className="w-3.5 h-3.5" />
+                  </button>
+
                   {/* User Manual Mobile Trigger */}
                   <button
                     onClick={() => setIsManualOpen(true)}
@@ -1252,7 +1225,11 @@ export default function App() {
             )}
 
             {/* Subtle Top Offline Banner Bar */}
-            <OfflineIndicator lang={lang} variant="banner" />
+            <OfflineIndicator
+              lang={lang}
+              variant="banner"
+              onOpenOfflineVault={() => setCurrentTab("offlineVault")}
+            />
 
             {/* Main Content Area Container */}
             <main className={`flex-1 w-full mx-auto ${profile ? "max-w-7xl px-2 sm:px-6 pt-4 md:px-8 pb-32 overflow-x-hidden" : "w-full max-w-6xl px-3 sm:px-6 md:px-8 py-4 sm:py-8 flex items-center justify-center min-h-[calc(100vh-3rem)]"} relative`}>
@@ -1412,6 +1389,21 @@ export default function App() {
                   profile={profile}
                   initialSubject={selectedGovtJobSubject}
                   onBack={() => setCurrentTab("dashboard")}
+                />
+              )}
+              {currentTab === "offlineVault" && (
+                <OfflineVault
+                  lang={lang}
+                  theme={theme}
+                  notes={notes}
+                />
+              )}
+              {currentTab === "studyRooms" && (
+                <StudyRooms
+                  lang={lang}
+                  theme={theme}
+                  profile={profile}
+                  notes={notes}
                 />
               )}
               {currentTab === "profile" && profile && (

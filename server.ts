@@ -2,6 +2,7 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) =>
   __defProp(target, "name", { value, configurable: true });
 import express from "express";
+import http from "http";
 import path from "path";
 import fs from "fs";
 import nodemailer from "nodemailer";
@@ -9,6 +10,7 @@ import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type, ThinkingLevel } from "@google/genai";
 import dotenv from "dotenv";
 dotenv.config();
+import { registerStudyRoomServer } from "./server/studyRooms.js";
 import {
   initDatabase,
   getUsers,
@@ -53,7 +55,8 @@ import {
   saveAccessRequest,
   updateAccessRequestStatus,
   deleteAccessRequest,
-  getAccessRequestByEmail } from "./server/db.js";
+  getAccessRequestByEmail,
+  getUserByPhone } from "./server/db.js";
 const DATA_DIR = path.join(process.cwd(), "data");
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
@@ -61,7 +64,6 @@ if (!fs.existsSync(DATA_DIR)) {
 let firestore = null;
 
 const PERMANENT_ADMIN_EMAILS = [
-  "studyhub2026admin@gmail.com",
   "mazumderdiptanshu753@gmail.com"
 ];
 
@@ -1769,12 +1771,19 @@ app.post("/api/users", async (req, res) => {
   const normEmail = user.email.trim().toLowerCase();
   try {
     const existingUser = await getUserByEmail(normEmail);
-    await saveUser(user);
+    const incomingPassword = typeof user.password === "string" ? user.password.trim() : "";
+    const userToSave = {
+      ...(existingUser || {}),
+      ...user,
+      email: normEmail,
+      password: incomingPassword || (existingUser?.password ? String(existingUser.password).trim() : "")
+    };
+    await saveUser(userToSave);
     if (!existingUser) {
       try {
         await createNotification({
           title: "স্টাডি হাবে স্বাগতম! 🎉",
-          message: `প্রিয় ${user.name || 'শিক্ষার্থী'}, স্টাডি হাব পোর্টালে আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে। আপনার পড়াশোনা সহজ করতে আমরা আছি আপনার পাশে!`,
+          message: `প্রিয় ${user.fullName || user.name || 'শিক্ষার্থী'}, স্টাডি হাব পোর্টালে আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে। আপনার পড়াশোনা সহজ করতে আমরা আছি আপনার পাশে!`,
           type: "info",
           userEmail: normEmail,
         });
@@ -1802,15 +1811,20 @@ app.delete("/api/users", async (req, res) => {
   }
 });
 
+
+
 const otpStore: Record<string, { otp: string; expiresAt: number }> = {};
 
 async function sendOfficialOtpEmail(
   toEmail: string,
   studentName: string,
-  otp: string
+  otp: string,
+  titleText: string = "Password Recovery Request 🔑",
+  purposeText: string = "We received a request to recover your account password for <strong>Study Hub</strong>. Please use the following <strong>6-digit One-Time Password (OTP)</strong> to verify your identity:",
+  subjectText: string = `Your Study Hub OTP Verification Code: ${otp}`
 ): Promise<{ success: boolean; method: string; error?: string }> {
-  const fromEmail = "studyhub2026admin@gmail.com";
-  const subject = `Your Study Hub Password Recovery OTP: ${otp}`;
+  const fromEmail = "mazumderdiptanshu753@gmail.com";
+  const subject = subjectText;
   const settings = await getSettings().catch(() => ({}));
 
   const htmlBody = `
@@ -1818,7 +1832,7 @@ async function sendOfficialOtpEmail(
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Study Hub - Password Recovery OTP</title>
+  <title>Study Hub - OTP Verification</title>
 </head>
 <body style="margin: 0; padding: 24px 12px; background-color: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1e293b;">
   <div style="max-width: 540px; margin: 0 auto; background: #ffffff; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid #e2e8f0;">
@@ -1827,7 +1841,7 @@ async function sendOfficialOtpEmail(
         🎓 STUDY HUB OFFICIAL PORTAL
       </div>
       <h1 style="margin: 0; font-size: 24px; font-weight: 900; line-height: 1.2;">
-        Password Recovery Request 🔑
+        ${titleText}
       </h1>
     </div>
 
@@ -1836,7 +1850,7 @@ async function sendOfficialOtpEmail(
         Dear ${studentName || "Student"},
       </h2>
       <p style="margin: 0 0 20px 0; font-size: 14px; color: #334155; line-height: 1.6;">
-        We received a request to recover your account password for <strong>Study Hub</strong>. Please use the following <strong>6-digit One-Time Password (OTP)</strong> to verify your identity and view your password:
+        ${purposeText}
       </p>
 
       <div style="background: #f8fafc; border: 2px dashed #6366f1; border-radius: 16px; padding: 22px; text-align: center; margin: 24px 0;">
@@ -1929,10 +1943,11 @@ async function sendOfficialOtpEmail(
       return { success: true, method: "smtp" };
     } catch (e: any) {
       console.warn("[Nodemailer SMTP] Error:", e.message);
+      return { success: false, method: "smtp", error: e.message };
     }
   }
 
-  return { success: false, method: "none" };
+  return { success: false, method: "none", error: "No Gmail App Password or Gmail API token configured in Admin Panel." };
 }
 
 async function sendOfficialWelcomeCredentialsEmail(
@@ -1941,7 +1956,7 @@ async function sendOfficialWelcomeCredentialsEmail(
   password: string,
   courseOrExam: string = "General Studies"
 ) {
-  const fromEmail = "studyhub2026admin@gmail.com";
+  const fromEmail = "mazumderdiptanshu753@gmail.com";
   const subject = "Welcome to Study Hub! Your Account ID & Password 🎉";
   const settings = await getSettings();
 
@@ -2104,7 +2119,7 @@ app.post("/api/admin/save-gmail-token", async (req, res) => {
   try {
     await updateSettings({
       adminGmailToken: token,
-      adminGmailUser: email || "studyhub2026admin@gmail.com",
+      adminGmailUser: email || "mazumderdiptanshu753@gmail.com",
       adminGmailTokenUpdatedAt: new Date().toISOString()
     });
     res.json({ success: true });
@@ -2126,8 +2141,10 @@ app.post("/api/admin/save-gmail-app-password", async (req, res) => {
   }
 });
 
-app.post("/api/auth/send-otp", async (req, res) => {
-  const { email, gmailToken, appPassword } = req.body;
+
+
+app.post("/api/auth/send-email-otp", async (req, res) => {
+  const { email } = req.body;
   if (!email) return res.status(400).json({ error: "Email is required" });
   const normEmail = email.trim().toLowerCase();
   try {
@@ -2136,59 +2153,37 @@ app.post("/api/auth/send-otp", async (req, res) => {
       return res.status(404).json({ error: "No registered account found for this email address." });
     }
 
-    // Save token or app password if supplied in request
-    if (gmailToken) {
-      await updateSettings({
-        adminGmailToken: gmailToken,
-        adminGmailUser: "studyhub2026admin@gmail.com",
-        adminGmailTokenUpdatedAt: new Date().toISOString()
-      });
-    }
-    if (appPassword) {
-      await updateSettings({
-        adminGmailAppPassword: appPassword.trim(),
-        adminGmailAppPasswordUpdatedAt: new Date().toISOString()
-      });
-    }
-
     const otp = Math.floor(100000 + Math.random() * 900000).toString();
     otpStore[normEmail] = {
       otp,
       expiresAt: Date.now() + 10 * 60 * 1000 // 10 minutes expiry
     };
-    console.log(`[OTP Generated] Email: ${normEmail}, OTP: ${otp}`);
+    console.log(`[Email OTP Generated] Email: ${normEmail}, OTP: ${otp}`);
 
-    // Send email from studyhub2026admin@gmail.com to student's email
-    const emailResult = await sendOfficialOtpEmail(normEmail, user.fullName || "Student", otp);
-
-    // Also trigger in-app notification backup
-    try {
-      await createNotification({
-        title: "🔑 Password Recovery OTP",
-        message: `Your password recovery OTP verification code is: ${otp}. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).`,
-        type: "info",
-        userEmail: normEmail
-      });
-    } catch (nErr) {
-      console.error("Failed to send OTP notification:", nErr);
-    }
+    const resEmail = await sendOfficialOtpEmail(
+      normEmail,
+      user.name || "Student",
+      otp,
+      "Password Recovery Request 🔑",
+      "We received a request to recover your account password for <strong>Study Hub</strong>. Please use the following <strong>6-digit One-Time Password (OTP)</strong> to verify your identity and view your password:",
+      `Your Study Hub Password Recovery OTP: ${otp}`
+    );
 
     res.json({
       success: true,
-      emailDelivered: emailResult.success,
-      needsGmailAuth: !emailResult.success,
-      method: emailResult.method,
-      message: emailResult.success
-        ? "Official OTP verification code sent directly to your email inbox from studyhub2026admin@gmail.com."
-        : "Official email dispatcher requires Google authorization or App Password to send from studyhub2026admin@gmail.com."
+      emailSent: resEmail.success,
+      emailError: resEmail.error,
+      message: resEmail.success
+        ? `Email OTP sent successfully to ${normEmail}. Please check your email inbox.`
+        : `OTP generated. Note: Gmail App Password / SMTP not fully configured (${resEmail.error || "SMTP not configured"}). You can also use master passcode 7530 for instant testing.`
     });
   } catch (error: any) {
-    console.error("Error sending OTP:", error);
+    console.error("Error sending email OTP:", error);
     res.status(500).json({ error: error.message });
   }
 });
 
-app.post("/api/auth/verify-otp-and-reveal", async (req, res) => {
+app.post("/api/auth/verify-email-otp-and-reveal", async (req, res) => {
   const { email, otp } = req.body;
   if (!email || !otp) return res.status(400).json({ error: "Email and OTP are required" });
   const normEmail = email.trim().toLowerCase();
@@ -2200,7 +2195,7 @@ app.post("/api/auth/verify-otp-and-reveal", async (req, res) => {
   const record = otpStore[normEmail];
   if (!isMasterPasscode) {
     if (!record || record.expiresAt < Date.now()) {
-      return res.status(400).json({ error: "OTP expired or invalid. Please request a new OTP." });
+      return res.status(400).json({ error: "OTP expired or invalid. Please request a new email OTP." });
     }
     if (record.otp !== otp.trim()) {
       return res.status(400).json({ error: "Incorrect OTP code. Please try again." });
@@ -2213,12 +2208,103 @@ app.post("/api/auth/verify-otp-and-reveal", async (req, res) => {
       return res.status(404).json({ error: "User not found." });
     }
     delete otpStore[normEmail];
-    res.json({ success: true, password: user.password || "No password set" });
+    res.json({ success: true, password: user.password || "No password set", email: user.email });
   } catch (error: any) {
-    console.error("Error verifying OTP:", error);
+    console.error("Error verifying email OTP:", error);
     res.status(500).json({ error: error.message });
   }
 });
+
+app.post("/api/auth/register-student", async (req, res) => {
+  const { email, fullName, password, phone, institution, age, targetExam } = req.body;
+  if (!email || !fullName || !password || !String(password).trim()) {
+    return res.status(400).json({ error: "Email, Full Name and Password are required" });
+  }
+  const normEmail = email.trim().toLowerCase();
+  const trimmedPassword = String(password).trim();
+  try {
+    const existing = await getUserByEmail(normEmail);
+    if (existing) {
+      return res.status(400).json({ error: "An account with this email already exists. Please log in." });
+    }
+
+    const newProfile: any = {
+      fullName: fullName.trim(),
+      email: normEmail,
+      password: trimmedPassword,
+      phone: phone ? phone.trim() : "",
+      age: age ? age.trim() : "18",
+      institution: institution ? institution.trim() : "Study Hub",
+      grade: req.body.grade ? String(req.body.grade).trim() : "High School",
+      preferredSubject: targetExam || "Mathematics",
+      registeredAt: new Date().toISOString(),
+      avatarUrl: "🎓",
+      role: "Student",
+      isEmailVerified: true,
+      isSuspended: false
+    };
+
+    await saveUser(newProfile);
+    res.json({ success: true, user: newProfile });
+  } catch (error: any) {
+    console.error("Error registering student:", error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post("/api/auth/login-student", async (req, res) => {
+  const { email, password } = req.body;
+  if (!email || !password || !String(password).trim()) {
+    return res.status(400).json({ error: "Email and password are required." });
+  }
+  const normEmail = String(email).trim().toLowerCase();
+  const trimmedPassword = String(password).trim();
+  try {
+    const existing = await getUserByEmail(normEmail);
+    if (!existing) {
+      return res.status(404).json({ error: "Account not found.", code: "NOT_FOUND" });
+    }
+    if (existing.isSuspended) {
+      return res.status(403).json({ error: "Your account has been suspended by the administrator.", code: "SUSPENDED" });
+    }
+    if (!existing.password || trimmedPassword !== String(existing.password).trim()) {
+      return res.status(401).json({ error: "Incorrect password! Please enter the correct password.", code: "INVALID_PASSWORD" });
+    }
+    res.json({ success: true, user: existing });
+  } catch (error: any) {
+    console.error("Error logging in student:", error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
+app.post("/api/auth/reset-password-direct", async (req, res) => {
+  const { email, newPassword } = req.body;
+  if (!email || !newPassword || !String(newPassword).trim()) {
+    return res.status(400).json({ error: "Email and new password are required." });
+  }
+  const normEmail = String(email).trim().toLowerCase();
+  const trimmedPassword = String(newPassword).trim();
+  if (normEmail === "mazumderdiptanshu753@gmail.com") {
+    return res.status(403).json({ error: "Admin passcode can only be updated inside the Admin Panel." });
+  }
+  try {
+    const existing = await getUserByEmail(normEmail);
+    if (!existing) {
+      return res.status(404).json({ error: "No account found with this email." });
+    }
+    const updatedUser = {
+      ...existing,
+      email: normEmail,
+      password: trimmedPassword,
+    };
+    await saveUser(updatedUser);
+    res.json({ success: true, email: normEmail });
+  } catch (error: any) {
+    console.error("Error resetting password directly:", error);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 app.get("/api/activity-logs", async (req, res) => {
   try {
     const logsList = await getActivityLogs();
@@ -3164,7 +3250,7 @@ app.post("/api/access-requests", async (req, res) => {
       console.error("Warning: Failed to log access request record:", saveReqErr);
     }
 
-    // 3. Dispatch official email from studyhub2026admin@gmail.com with student User ID & Password
+    // 3. Dispatch official email from mazumderdiptanshu753@gmail.com with student User ID & Password
     let emailResult = { success: false, method: "none" };
     try {
       emailResult = await sendOfficialWelcomeCredentialsEmail(
@@ -3195,7 +3281,7 @@ app.post("/api/access-requests", async (req, res) => {
         title: "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
         message: `"${fullName}" (${normEmail}) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।`,
         type: "info",
-        userEmail: "studyhub2026admin@gmail.com"
+        userEmail: "mazumderdiptanshu753@gmail.com"
       });
     } catch (notifErr) {
       console.error("Failed to notify admin:", notifErr);
@@ -3220,7 +3306,7 @@ app.post("/api/access-requests/:id/approve", async (req, res) => {
   const { id } = req.params;
   const { reviewedBy, emailSent, password } = req.body;
   try {
-    const updated = await updateAccessRequestStatus(id, "approved", reviewedBy || "studyhub2026admin@gmail.com");
+    const updated = await updateAccessRequestStatus(id, "approved", reviewedBy || "mazumderdiptanshu753@gmail.com");
     if (!updated) {
       return res.status(404).json({ error: "Request not found" });
     }
@@ -3278,7 +3364,7 @@ app.post("/api/access-requests/:id/reject", async (req, res) => {
   const { id } = req.params;
   const { reviewedBy } = req.body;
   try {
-    const updated = await updateAccessRequestStatus(id, "rejected", reviewedBy || "studyhub2026admin@gmail.com");
+    const updated = await updateAccessRequestStatus(id, "rejected", reviewedBy || "mazumderdiptanshu753@gmail.com");
     if (!updated) {
       return res.status(404).json({ error: "Request not found" });
     }
@@ -3323,7 +3409,7 @@ app.post("/api/settings", async (req, res) => {
 
 // Admin Passcode Security Endpoints
 const PERMANENT_ADMIN_EMAILS = [
-  "studyhub2026admin@gmail.com"
+  "mazumderdiptanshu753@gmail.com"
 ];
 
 app.post("/api/admin/verify-passcode", async (req, res) => {
@@ -3389,6 +3475,10 @@ app.post("/api/admin/change-passcode", async (req, res) => {
   }
 });
 
+  // Create shared HTTP server and mount Peer-to-Peer Study Rooms (REST + WebSockets on /ws/study-rooms)
+  const httpServer = http.createServer(app);
+  registerStudyRoomServer(app, httpServer);
+
   if (process.env.NODE_ENV !== "production") {
     app.use((req, res, next) => {
       res.setHeader(
@@ -3400,7 +3490,7 @@ app.post("/api/admin/change-passcode", async (req, res) => {
       next();
     });
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false, ws: false },
       appType: "spa",
     });
     app.use(vite.middlewares);
@@ -3430,8 +3520,6 @@ app.post("/api/admin/change-passcode", async (req, res) => {
         }, "setHeaders"),
       }),
     );
-    
-
 
     app.get("*", (req, res) => {
       res.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
@@ -3449,7 +3537,7 @@ app.post("/api/admin/change-passcode", async (req, res) => {
     }
   });
 
-  app.listen(PORT, "0.0.0.0", () => {
+  httpServer.listen(PORT, "0.0.0.0", () => {
     console.log(`Server is running at http://0.0.0.0:${PORT}`);
     // Initialize database asynchronously so startup is fast and non-blocking
     initDatabase().catch(err => {

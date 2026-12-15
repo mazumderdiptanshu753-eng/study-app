@@ -20,7 +20,9 @@ import {
   ArrowUpRight,
   MessageCircle,
   HelpCircle,
-  Radio
+  Radio,
+  Users,
+  HardDrive
 } from "lucide-react";
 import { StudyNote, UserStats, StudentProfile } from "../types";
 import { Language, TRANSLATIONS } from "../lib/translations";
@@ -33,7 +35,7 @@ import DailyQuiz from "./DailyQuiz";
 interface DashboardProps {
   stats: UserStats;
   notes: StudyNote[];
-  onNavigate: (tab: "notes" | "chat" | "videos" | "gk" | "forum" | "liveClasses" | "govtJobNotes" | "school" | "btech" | "diploma") => void;
+  onNavigate: (tab: "notes" | "chat" | "videos" | "gk" | "forum" | "liveClasses" | "govtJobNotes" | "school" | "btech" | "diploma" | "offlineVault" | "studyRooms") => void;
   onSelectNote: (note: StudyNote) => void;
   lang: Language;
   theme: ThemeConfig;
@@ -342,6 +344,81 @@ export default function Dashboard({
       <motion.div variants={itemVariants}>
         <DailyQuiz theme={theme} lang={lang} />
       </motion.div>
+
+      {/* Peer-to-Peer Study Rooms & Offline Study Vault Spotlight */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <motion.button
+          type="button"
+          onClick={() => onNavigate("studyRooms")}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.99 }}
+          className="flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 shadow-xs transition-all text-left group cursor-pointer"
+        >
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200/80 flex items-center justify-center shrink-0">
+              <Users className="h-5 w-5" />
+            </div>
+            <div className="space-y-1 flex-1 min-w-0">
+              <div className="text-xs font-medium text-slate-500">
+                {lang === "bn"
+                  ? "রিয়েল-টাইম · গ্রুপ চ্যাট · লাইভ কুইজ"
+                  : "Real-Time · Shared Notes · Group Quiz"}
+              </div>
+              <h3 className="text-base font-bold text-slate-950 group-hover:text-indigo-700 transition-colors">
+                {lang === "bn"
+                  ? "পিয়ার-টু-পিয়ার স্টাডি রুম (Study Rooms)"
+                  : "Peer-to-Peer Study Rooms"}
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {lang === "bn"
+                  ? "বন্ধুদের সাথে ভার্চুয়াল রুমে একসাথে পড়ুন, নোট শেয়ার করুন এবং লাইভ গ্রুপ কুইজ খেলুন।"
+                  : "Study together on a synced timer, exchange notes live, and compete in multiplayer group quizzes."}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-700">
+            <span>{lang === "bn" ? "স্টাডি রুমে প্রবেশ করুন" : "Open Study Rooms"}</span>
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </motion.button>
+
+        <motion.button
+          type="button"
+          onClick={() => onNavigate("offlineVault")}
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.99 }}
+          className="flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200 hover:border-teal-300 shadow-xs transition-all text-left group cursor-pointer"
+        >
+          <div className="flex items-start gap-4">
+            <div className="w-11 h-11 rounded-xl bg-teal-50 text-teal-700 border border-teal-200/80 flex items-center justify-center shrink-0">
+              <HardDrive className="h-5 w-5" />
+            </div>
+            <div className="space-y-1 flex-1 min-w-0">
+              <div className="text-xs font-medium text-slate-500">
+                {lang === "bn"
+                  ? "ইন্টারনেট ছাড়াই · ভিডিও · PDF · কুইজ"
+                  : "Zero Internet · Videos · PDFs · Quizzes"}
+              </div>
+              <h3 className="text-base font-bold text-slate-950 group-hover:text-teal-700 transition-colors">
+                {lang === "bn"
+                  ? "অফলাইন স্টাডি লাইব্রেরি"
+                  : "Offline Study Vault"}
+              </h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {lang === "bn"
+                  ? "দুর্বল নেটওয়ার্কেও ডাউনলোড করা ভিডিও লেকচার, পিডিএফ নোটস এবং কুইজ অনুশীলন করুন।"
+                  : "Watch downloaded lectures, read saved PDFs and flashcards, and take quizzes completely offline."}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-teal-700">
+            <span>{lang === "bn" ? "অফলাইন লাইব্রেরি খুলুন" : "Open Offline Vault"}</span>
+            <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </motion.button>
+      </section>
 
       {/* Bento Category Sections */}
       <div className="space-y-8">

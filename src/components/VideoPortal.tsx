@@ -19,6 +19,11 @@ import {
 import { StudentProfile, VideoLecture, VideoComment, Subject } from "../types";
 import { Language, TRANSLATIONS } from "../lib/translations";
 import { ThemeConfig } from "../lib/themes";
+import {
+  saveVideoLectureOffline,
+  getOfflineVideos,
+  OFFLINE_VAULT_EVENT,
+} from "../lib/offlineVault";
 
 interface VideoPortalProps {
   profile: StudentProfile | null;
@@ -86,6 +91,15 @@ export default function VideoPortal({ profile, lang, theme, onVideosCountChange 
 
   const [videos, setVideos] = useState<VideoLecture[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  const [offlineVideoIds, setOfflineVideoIds] = useState<Set<string>>(new Set());
+  const [savingVideoId, setSavingVideoId] = useState<string | null>(null);
+
+  const loadOfflineVideoIds = async () => {
+    try {
+      const saved = await getOfflineVideos();
+      setOfflineVideoIds(new Set(saved.map((v) => v.id)));
+    } catch {}
+  };
 
   const fetchVideos = async () => {
     setIsLoading(true);
@@ -94,9 +108,14 @@ export default function VideoPortal({ profile, lang, theme, onVideosCountChange 
       if (res.ok) {
         const data = await res.json();
         setVideos(data);
+        localStorage.setItem("video_lectures", JSON.stringify(data));
       }
     } catch (e) {
       console.error("Failed to fetch videos:", e);
+      try {
+        const cached = localStorage.getItem("video_lectures");
+        if (cached) setVideos(JSON.parse(cached));
+      } catch {}
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +123,24 @@ export default function VideoPortal({ profile, lang, theme, onVideosCountChange 
 
   useEffect(() => {
     fetchVideos();
+    loadOfflineVideoIds();
+    window.addEventListener(OFFLINE_VAULT_EVENT, loadOfflineVideoIds);
+    return () => window.removeEventListener(OFFLINE_VAULT_EVENT, loadOfflineVideoIds);
   }, []);
+
+  const handleSaveVideoOffline = async (vid: VideoLecture, e?: React.MouseEvent) => {
+    if (e) e.stopPropagation();
+    if (savingVideoId) return;
+    setSavingVideoId(vid.id);
+    try {
+      await saveVideoLectureOffline(vid);
+      setOfflineVideoIds((prev) => new Set(prev).add(vid.id));
+    } catch (err) {
+      console.error("Offline video save error:", err);
+    } finally {
+      setSavingVideoId(null);
+    }
+  };
 
   // Keep parent in sync with video counts
   useEffect(() => {
@@ -463,14 +499,25 @@ export default function VideoPortal({ profile, lang, theme, onVideosCountChange 
                         
                         <div className="flex gap-1 ml-auto shrink-0">
                           <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              alert(lang === "bn" ? "ভিডিওটি অফলাইনে সেভ করা হয়েছে!" : "Video saved for offline access!");
-                            }}
-                            title={lang === "bn" ? "অফলাইনে সেভ করুন" : "Save Offline"}
-                            className="text-slate-400 hover:text-teal-600 p-0.5 hover:bg-teal-50 rounded transition-all cursor-pointer"
+                            type="button"
+                            onClick={(e) => handleSaveVideoOffline(vid, e)}
+                            disabled={savingVideoId === vid.id}
+                            title={
+                              offlineVideoIds.has(vid.id)
+                                ? lang === "bn" ? "অফলাইনে সংরক্ষিত" : "Saved Offline"
+                                : lang === "bn" ? "অফলাইনে সেভ করুন" : "Save Offline"
+                            }
+                            className={`p-0.5 rounded transition-all cursor-pointer ${
+                              offlineVideoIds.has(vid.id)
+                                ? "text-emerald-600 bg-emerald-50"
+                                : "text-slate-400 hover:text-teal-600 hover:bg-teal-50"
+                            }`}
                           >
-                            <DownloadCloud className="h-3 w-3" />
+                            {offlineVideoIds.has(vid.id) ? (
+                              <Check className="h-3 w-3" />
+                            ) : (
+                              <DownloadCloud className={`h-3 w-3 ${savingVideoId === vid.id ? "animate-pulse" : ""}`} />
+                            )}
                           </button>
                           {role === "Admin" && (
                           <button
@@ -562,9 +609,37 @@ export default function VideoPortal({ profile, lang, theme, onVideosCountChange 
                       {selectedVideo.title}
                     </h2>
                   </div>
-                  <div className="text-right text-[11px] text-slate-500 font-medium self-end">
-                    <span className="block">{lang === "bn" ? "আপলোড করেছেন:" : "Uploader:"} <strong className="text-indigo-900 font-bold">{selectedVideo.uploadedBy}</strong></span>
-                    <span className="block mt-0.5">{new Date(selectedVideo.timestamp).toLocaleDateString(lang === "bn" ? "bn-BD" : undefined, { dateStyle: "long" })}</span>
+                  <div className="flex flex-col items-end gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleSaveVideoOffline(selectedVideo)}
+                      disabled={savingVideoId === selectedVideo.id}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                        offlineVideoIds.has(selectedVideo.id)
+                          ? "bg-emerald-50 border-emerald-200 text-emerald-700"
+                          : "bg-white border-indigo-200 text-indigo-700 hover:bg-indigo-50"
+                      }`}
+                    >
+                      {offlineVideoIds.has(selectedVideo.id) ? (
+                        <>
+                          <Check className="h-3.5 w-3.5" />
+                          <span>{lang === "bn" ? "অফলাইনে সেভড" : "Saved Offline"}</span>
+                        </>
+                      ) : (
+                        <>
+                          <DownloadCloud className="h-3.5 w-3.5" />
+                          <span>
+                            {savingVideoId === selectedVideo.id
+                              ? lang === "bn" ? "সেভ হচ্ছে..." : "Saving..."
+                              : lang === "bn" ? "অফলাইনে সেভ করুন" : "Save for Offline"}
+                          </span>
+                        </>
+                      )}
+                    </button>
+                    <div className="text-right text-[11px] text-slate-500 font-medium">
+                      <span className="block">{lang === "bn" ? "আপলোড করেছেন:" : "Uploader:"} <strong className="text-indigo-900 font-bold">{selectedVideo.uploadedBy}</strong></span>
+                      <span className="block mt-0.5">{new Date(selectedVideo.timestamp).toLocaleDateString(lang === "bn" ? "bn-BD" : undefined, { dateStyle: "long" })}</span>
+                    </div>
                   </div>
                 </div>
 

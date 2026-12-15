@@ -6,6 +6,7 @@ import { Language } from "../lib/translations";
 interface OfflineIndicatorProps {
   lang?: Language;
   variant?: "pill" | "banner" | "inline";
+  onOpenOfflineVault?: () => void;
 }
 
 export function useOnlineStatus() {
@@ -46,7 +47,11 @@ export function useOnlineStatus() {
   return { isOnline, justReconnected };
 }
 
-export default function OfflineIndicator({ lang = "bn", variant = "pill" }: OfflineIndicatorProps) {
+export default function OfflineIndicator({
+  lang = "bn",
+  variant = "pill",
+  onOpenOfflineVault,
+}: OfflineIndicatorProps) {
   const { isOnline, justReconnected } = useOnlineStatus();
 
   const isBn = lang === "bn";
@@ -66,14 +71,14 @@ export default function OfflineIndicator({ lang = "bn", variant = "pill" }: Offl
             transition={{ duration: 0.2 }}
             className={`flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-[10px] font-extrabold border shadow-3xs transition-all ${
               !isOnline
-                ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30 animate-pulse"
+                ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/30"
                 : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/30"
             }`}
             title={
               !isOnline
                 ? isBn
-                  ? "ইন্টারনেট সংযোগ বিচ্ছিন্ন (ডেটা লোকালি সেভ হচ্ছে)"
-                  : "Internet Disconnected (Features syncing paused)"
+                  ? "ইন্টারনেট সংযোগ বিচ্ছিন্ন (অফলাইন ভল্ট ব্যবহার করুন)"
+                  : "Internet Disconnected (Use Offline Vault)"
                 : isBn
                 ? "ইন্টারনেট সংযোগ পুনরায় যুক্ত হয়েছে"
                 : "Internet Restored"
@@ -83,7 +88,7 @@ export default function OfflineIndicator({ lang = "bn", variant = "pill" }: Offl
               <>
                 <WifiOff className="w-3.5 h-3.5 text-amber-500 shrink-0" />
                 <span className="truncate">
-                  {isBn ? "অফলাইন (সিঙ্ক বন্ধ)" : "Disconnected"}
+                  {isBn ? "অফলাইন মোড" : "Offline"}
                 </span>
               </>
             ) : (
@@ -111,24 +116,35 @@ export default function OfflineIndicator({ lang = "bn", variant = "pill" }: Offl
           className="w-full overflow-hidden"
         >
           <div
-            className={`w-full px-4 py-2 flex items-center justify-center gap-2 text-xs font-semibold backdrop-blur-md border-b ${
+            className={`w-full px-4 py-2 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold backdrop-blur-md border-b ${
               !isOnline
-                ? "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/20"
-                : "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/20"
+                ? "bg-amber-500/15 text-amber-900 border-amber-500/20"
+                : "bg-emerald-500/15 text-emerald-800 border-emerald-500/20"
             }`}
           >
             {!isOnline ? (
               <>
-                <WifiOff className="w-4 h-4 text-amber-500 animate-bounce" />
-                <span>
-                  {isBn
-                    ? "আপনি বর্তমানে অফলাইনে আছেন। কিছু ফিচার রিয়েল-টাইমে সিঙ্ক নাও হতে পারে।"
-                    : "You are currently offline. Changes will sync once connection is restored."}
+                <span className="inline-flex items-center gap-2">
+                  <WifiOff className="w-4 h-4 text-amber-600 shrink-0" />
+                  <span>
+                    {isBn
+                      ? "আপনি অফলাইনে আছেন—ডাউনলোড করা ভিডিও, পিডিএফ ও কুইজ ইন্টারনেট ছাড়াই ব্যবহার করুন।"
+                      : "You are offline. Access your downloaded videos, PDFs, and quizzes in the Offline Vault."}
+                  </span>
                 </span>
+                {onOpenOfflineVault && (
+                  <button
+                    type="button"
+                    onClick={onOpenOfflineVault}
+                    className="px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    {isBn ? "অফলাইন লাইব্রেরি খুলুন" : "Open Offline Vault"}
+                  </button>
+                )}
               </>
             ) : (
               <>
-                <Wifi className="w-4 h-4 text-emerald-500" />
+                <Wifi className="w-4 h-4 text-emerald-600 shrink-0" />
                 <span>
                   {isBn
                     ? "ইন্টারনেট সংযোগ ফিরে এসেছে! ডেটা সিঙ্ক করা হচ্ছে..."

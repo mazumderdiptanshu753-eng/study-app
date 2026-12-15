@@ -1,389 +1,20 @@
 {
   "users": [
     {
-      "grade": "High School",
-      "password": "WNHU5ZHV",
-      "age": "20",
-      "role": "Admin",
-      "email": "anwitchaki@gmail.com",
-      "registeredAt": "2026-11-06T12:57:48.121Z",
-      "institution": "Birnagar",
-      "fullName": "Anwit Chaki",
-      "avatarUrl": "👑",
-      "preferredSubject": "Mathematics"
-    },
-    {
-      "role": "Admin",
-      "registeredAt": "2026-11-12T07:26:50.908Z",
-      "email": "studyhub2026admin@gmail.com",
-      "preferredSubject": "Mathematics",
-      "fullName": "Study Hub Official Admin",
-      "grade": "High School",
-      "institution": "Study Hub Official Administration",
+      "fullName": "Diptanshu Mazumder (Official Admin)",
+      "email": "mazumderdiptanshu753@gmail.com",
       "age": "24",
-      "avatarUrl": "👑"
+      "institution": "Study Hub Official Administration",
+      "grade": "High School",
+      "preferredSubject": "Mathematics",
+      "registeredAt": "2026-12-15T19:03:42.628Z",
+      "avatarUrl": "👑",
+      "role": "Admin",
+      "isSuspended": false
     }
   ],
   "chatMessages": [],
-  "activityLogs": [
-    {
-      "id": "log-1793780951650-fo2ab6shl",
-      "action": "Logout",
-      "timestamp": "2026-11-04T08:29:09.325Z",
-      "userEmail": "fffggg",
-      "userName": "dui"
-    },
-    {
-      "action": "Logout",
-      "userEmail": "Mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-04T10:38:46.448Z",
-      "userName": "Diptanshu",
-      "id": "log-1793788726662-qzxixv6x4"
-    },
-    {
-      "action": "Login",
-      "id": "log-1793790862285-vxh81w603",
-      "userName": "Diptanshu",
-      "timestamp": "2026-11-04T11:14:22.075Z",
-      "userEmail": "mazumderdiptanshu753@gmail.com"
-    },
-    {
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-04T13:06:32.418Z",
-      "id": "log-1793797595235-sqypkqk5j",
-      "action": "Login",
-      "userName": "Diptanshu Mazumder (Admin)"
-    },
-    {
-      "id": "log-1793951314406-v0xp00wmk",
-      "timestamp": "2026-11-06T07:48:29.104Z",
-      "action": "Logout",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "userName": "Diptanshu Mazumder (Admin)"
-    },
-    {
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-06T08:03:17.651Z",
-      "id": "log-1793952203003-g0acw5p09",
-      "action": "Logout",
-      "userName": "Diptanshu Mazumder"
-    },
-    {
-      "action": "Login",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "id": "log-1793952295496-l8957pajt",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-06T08:04:50.143Z"
-    },
-    {
-      "action": "Logout",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "timestamp": "2026-11-06T08:12:17.730Z",
-      "id": "log-1793952743107-l2wsb5t0j",
-      "userEmail": "mazumderdiptanshu753@gmail.com"
-    },
-    {
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-06T08:20:49.235Z",
-      "action": "Login",
-      "id": "log-1793953254553-vexjhebjq",
-      "userName": "Diptanshu Mazumder (Admin)"
-    },
-    {
-      "id": "log-1793953558708-h6pm38xq9",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-06T08:25:53.325Z",
-      "action": "Login",
-      "userName": "Diptanshu Mazumder (Admin)"
-    },
-    {
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-06T08:27:12.003Z",
-      "action": "Logout",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "id": "log-1793953637387-766xl289e"
-    },
-    {
-      "action": "Login",
-      "timestamp": "2026-11-06T12:33:32.391Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "id": "log-1793968417763-yxueijizp",
-      "userName": "Study Hub Official Admin"
-    },
-    {
-      "action": "Logout",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "timestamp": "2026-11-06T12:35:09.792Z",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "id": "log-1793968515134-mjc2b7p6a"
-    },
-    {
-      "action": "Login",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-06T12:35:16.888Z",
-      "id": "log-1793968522242-ydyfaei1m"
-    },
-    {
-      "action": "Logout",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "timestamp": "2026-11-06T12:36:06.216Z",
-      "id": "log-1793968571567-l5ot39dts"
-    },
-    {
-      "id": "log-1793968592035-nh3jtp7iy",
-      "userName": "Study Hub Official Admin",
-      "action": "Login",
-      "timestamp": "2026-11-06T12:36:26.713Z",
-      "userEmail": "studyhub2026admin@gmail.com"
-    },
-    {
-      "userName": "Study Hub Official Admin",
-      "id": "log-1793968715938-y3eix6wkd",
-      "action": "Logout",
-      "timestamp": "2026-11-06T12:38:30.604Z",
-      "userEmail": "studyhub2026admin@gmail.com"
-    },
-    {
-      "id": "log-1793968791945-4ccnmr934",
-      "action": "Login",
-      "timestamp": "2026-11-06T12:39:46.622Z",
-      "userName": "Study Hub Official Admin",
-      "userEmail": "studyhub2026admin@gmail.com"
-    },
-    {
-      "userName": "Study Hub Official Admin",
-      "timestamp": "2026-11-06T12:43:09.958Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "action": "Logout",
-      "id": "log-1793968995879-4k7niig03"
-    },
-    {
-      "id": "log-1793969020242-62x4265zy",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "action": "Login",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-06T12:43:34.859Z"
-    },
-    {
-      "action": "Logout",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "timestamp": "2026-11-06T12:47:12.055Z",
-      "id": "log-1793969238980-a9r7t7kry",
-      "userEmail": "mazumderdiptanshu753@gmail.com"
-    },
-    {
-      "timestamp": "2026-11-06T12:47:21.124Z",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "id": "log-1793969246574-b7hcq1ips",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "action": "Login"
-    },
-    {
-      "id": "log-1793969250796-frz4jktyo",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "timestamp": "2026-11-06T12:47:24.971Z",
-      "action": "Logout",
-      "userEmail": "mazumderdiptanshu753@gmail.com"
-    },
-    {
-      "action": "Login",
-      "id": "log-1793969317363-8g8fb5y7k",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "userName": "Study Hub Official Admin",
-      "timestamp": "2026-11-06T12:48:31.983Z"
-    },
-    {
-      "id": "log-1793969331599-5sk2xbgu2",
-      "action": "Logout",
-      "userName": "Study Hub Official Admin",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-06T12:48:46.178Z"
-    },
-    {
-      "userName": "Study Hub Official Admin",
-      "action": "Login",
-      "id": "log-1793969337993-t0h3b8jk7",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-06T12:48:52.585Z"
-    },
-    {
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-06T12:48:57.323Z",
-      "id": "log-1793969342722-e9mwna41d",
-      "action": "Logout",
-      "userName": "Study Hub Official Admin"
-    },
-    {
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-06T12:49:51.974Z",
-      "userName": "Study Hub Official Admin",
-      "id": "log-1793969397360-6w730g9xv",
-      "action": "Login"
-    },
-    {
-      "userName": "Study Hub Official Admin",
-      "id": "log-1793969496992-mkhxa2038",
-      "timestamp": "2026-11-06T12:51:31.575Z",
-      "action": "Login",
-      "userEmail": "studyhub2026admin@gmail.com"
-    },
-    {
-      "timestamp": "2026-11-06T12:53:23.019Z",
-      "id": "log-1793969608481-kwmmasjsl",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "userName": "Study Hub Official Admin",
-      "action": "Logout"
-    },
-    {
-      "id": "log-1793969635522-g1gya5dfm",
-      "action": "Login",
-      "timestamp": "2026-11-06T12:53:50.108Z",
-      "userName": "Diptanshu Mazumder",
-      "userEmail": "mazumderdiptanshu753@gmail.com"
-    },
-    {
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-06T12:56:12.848Z",
-      "action": "Logout",
-      "userName": "Study Hub Official Admin",
-      "id": "log-1793969778263-71vg098tz"
-    },
-    {
-      "id": "log-1793969789483-w7iev78a3",
-      "timestamp": "2026-11-06T12:56:23.590Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "action": "Login",
-      "userName": "Study Hub Official Admin"
-    },
-    {
-      "userName": "Study Hub Official Admin",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-06T12:56:31.137Z",
-      "id": "log-1793969796552-l153igt6e",
-      "action": "Logout"
-    },
-    {
-      "action": "Login",
-      "timestamp": "2026-11-06T12:57:31.852Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "id": "log-1793969857248-40cl5pf68",
-      "userName": "Study Hub Official Admin"
-    },
-    {
-      "id": "log-1793969968874-i4yx79y2j",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "userName": "Diptanshu Mazumder",
-      "timestamp": "2026-11-06T12:59:23.483Z",
-      "action": "Logout"
-    },
-    {
-      "action": "Login",
-      "userName": "Anwit Chaki",
-      "id": "log-1793969987293-b97i1zu4j",
-      "userEmail": "anwitchaki@gmail.com",
-      "timestamp": "2026-11-06T12:59:41.902Z"
-    },
-    {
-      "userName": "Anwit Chaki",
-      "action": "Logout",
-      "id": "log-1793972061187-rhlw47awa",
-      "userEmail": "anwitchaki@gmail.com",
-      "timestamp": "2026-11-06T13:34:15.781Z"
-    },
-    {
-      "timestamp": "2026-11-06T13:38:12.964Z",
-      "userEmail": "anwitchaki@gmail.com",
-      "action": "Login",
-      "userName": "Anwit Chaki",
-      "id": "log-1793972298399-1lwal4f25"
-    },
-    {
-      "userName": "Anwit Chaki",
-      "action": "Logout",
-      "timestamp": "2026-11-06T14:02:18.577Z",
-      "userEmail": "anwitchaki@gmail.com",
-      "id": "log-1793973743997-54e8g4bz1"
-    },
-    {
-      "id": "log-1793973856781-wa0d6rjcu",
-      "action": "Logout",
-      "userName": "Study Hub Official Admin",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-06T14:04:11.421Z"
-    },
-    {
-      "userName": "Study Hub Official Admin",
-      "action": "Logout",
-      "timestamp": "2026-11-07T08:14:35.465Z",
-      "id": "log-1794039281735-qejlyp754",
-      "userEmail": "studyhub2026admin@gmail.com"
-    },
-    {
-      "id": "log-1794040648040-cy4foxsla",
-      "action": "Login",
-      "userName": "Study Hub Official Admin",
-      "timestamp": "2026-11-07T08:37:21.794Z",
-      "userEmail": "studyhub2026admin@gmail.com"
-    },
-    {
-      "timestamp": "2026-11-08T11:13:01.390Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "action": "Login",
-      "userName": "Study Hub Official Admin",
-      "id": "log-1794136383610-r0v6oie1l"
-    },
-    {
-      "userName": "Study Hub Official Admin",
-      "timestamp": "2026-11-08T11:38:17.746Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "action": "Logout",
-      "id": "log-1794137899925-bw0d24x7o"
-    },
-    {
-      "id": "log-1794138031100-n4iz806qi",
-      "timestamp": "2026-11-08T11:40:30.926Z",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "userName": "Diptanshu",
-      "action": "Logout"
-    },
-    {
-      "id": "log-1794397630796-s3rdx9icg",
-      "action": "Login",
-      "timestamp": "2026-11-11T11:46:53.774Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "userName": "Study Hub Official Admin"
-    },
-    {
-      "id": "log-1794397808505-u2yfafocz",
-      "userName": "Study Hub Official Admin",
-      "action": "Logout",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-11T11:49:51.469Z"
-    },
-    {
-      "userName": "Diptanshu Mazumder (Admin)",
-      "action": "Login",
-      "id": "log-1794467901411-782wz5n7u",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-12T07:18:17.501Z"
-    },
-    {
-      "action": "Logout",
-      "userName": "Diptanshu Mazumder (Admin)",
-      "id": "log-1794468349284-xeghh9z4a",
-      "timestamp": "2026-11-12T07:25:45.005Z",
-      "userEmail": "mazumderdiptanshu753@gmail.com"
-    },
-    {
-      "userName": "Study Hub Official Admin",
-      "action": "Login",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-12T07:26:50.908Z",
-      "id": "log-1794468414825-znsj5h43w"
-    }
-  ],
+  "activityLogs": [],
   "forumPosts": [],
   "liveClasses": [],
   "govtJobNotes": [],
@@ -392,445 +23,411 @@
   "videoLectures": [],
   "notifications": [
     {
-      "timestamp": "2026-11-03T18:03:02.084Z",
-      "title": "স্টাডি হাবে স্বাগতম! 🎉",
-      "id": "notif-1793728982084-5nooowxo9",
-      "userEmail": "fffggg",
-      "isRead": false,
+      "message": "প্রিয় শিক্ষার্থী, স্টাডি হাব পোর্টালে আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে। আপনার পড়াশোনা সহজ করতে আমরা আছি আপনার পাশে!",
       "type": "info",
-      "message": "প্রিয় শিক্ষার্থী, স্টাডি হাব পোর্টালে আপনার অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে। আপনার পড়াশোনা সহজ করতে আমরা আছি আপনার পাশে!"
+      "id": "notif-1793728982084-5nooowxo9",
+      "isRead": false,
+      "title": "স্টাডি হাবে স্বাগতম! 🎉",
+      "userEmail": "fffggg",
+      "timestamp": "2026-11-03T18:03:02.084Z"
     },
     {
       "id": "notif-1793782443266-4b447oqoh",
+      "isRead": true,
       "message": "\"Rahul Sen\" (rahulsen.student@gmail.com) স্টাডি হাবে যুক্ত হতে আবেদন করেছেন। অ্যাডমিন প্যানেল থেকে অনুমোদন করুন।",
       "type": "info",
-      "title": "নতুন শিক্ষার্থী সাইন-আপ আবেদন 🔔",
-      "timestamp": "2026-11-04T08:54:03.266Z",
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "isRead": true
+      "title": "নতুন শিক্ষার্থী সাইন-আপ আবেদন 🔔",
+      "timestamp": "2026-11-04T08:54:03.266Z"
     },
     {
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-06T08:04:17.893Z",
-      "isRead": true,
-      "type": "info",
-      "title": "নতুন শিক্ষার্থী সাইন-আপ আবেদন 🔔",
       "message": "\"Anwit Chaki\" (anwitchaki@gmail.com) স্টাডি হাবে যুক্ত হতে আবেদন করেছেন। অ্যাডমিন প্যানেল থেকে অনুমোদন করুন।",
-      "id": "notif-1793952257893-qcmp9o56q"
-    },
-    {
-      "type": "info",
-      "isRead": false,
-      "message": "প্রিয় Anwit Chaki, অ্যাডমিন আপনার আবেদন অনুমোদন করেছেন। আপনি এখন স্টাডি হাবের সমস্ত ফিচার ব্যবহার করতে পারবেন।",
-      "userEmail": "anwitchaki@gmail.com",
-      "timestamp": "2026-11-06T08:05:30.681Z",
-      "id": "notif-1793952330681-dmf5ypqoc",
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট অনুমোদিত হয়েছে 🎉"
-    },
-    {
+      "isRead": true,
+      "timestamp": "2026-11-06T08:04:17.893Z",
+      "id": "notif-1793952257893-qcmp9o56q",
       "title": "নতুন শিক্ষার্থী সাইন-আপ আবেদন 🔔",
-      "id": "notif-1793968743823-yjnnm1lch",
-      "timestamp": "2026-11-06T12:39:03.823Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "message": "\"gghhggg\" (mazumderdiptanshu753@gmail.com) স্টাডি হাবে যুক্ত হতে আবেদন করেছেন। অ্যাডমিন প্যানেল থেকে অনুমোদন করুন।",
-      "isRead": false,
       "type": "info"
     },
     {
-      "id": "notif-1793969387077-aahtpyw3c",
+      "userEmail": "anwitchaki@gmail.com",
+      "id": "notif-1793952330681-dmf5ypqoc",
+      "message": "প্রিয় Anwit Chaki, অ্যাডমিন আপনার আবেদন অনুমোদন করেছেন। আপনি এখন স্টাডি হাবের সমস্ত ফিচার ব্যবহার করতে পারবেন।",
+      "timestamp": "2026-11-06T08:05:30.681Z",
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট অনুমোদিত হয়েছে 🎉",
+      "type": "info",
+      "isRead": false
+    },
+    {
+      "timestamp": "2026-11-06T12:39:03.823Z",
+      "title": "নতুন শিক্ষার্থী সাইন-আপ আবেদন 🔔",
+      "userEmail": "studyhub2026admin@gmail.com",
       "isRead": false,
+      "type": "info",
+      "message": "\"gghhggg\" (mazumderdiptanshu753@gmail.com) স্টাডি হাবে যুক্ত হতে আবেদন করেছেন। অ্যাডমিন প্যানেল থেকে অনুমোদন করুন।",
+      "id": "notif-1793968743823-yjnnm1lch"
+    },
+    {
+      "id": "notif-1793969387077-aahtpyw3c",
       "message": "\"Diptanshu Mazumder\" (mazumderdiptanshu753@gmail.com) স্টাডি হাবে যুক্ত হতে আবেদন করেছেন। অ্যাডমিন প্যানেল থেকে অনুমোদন করুন।",
       "type": "info",
+      "userEmail": "studyhub2026admin@gmail.com",
+      "isRead": false,
       "title": "নতুন শিক্ষার্থী সাইন-আপ আবেদন 🔔",
-      "timestamp": "2026-11-06T12:49:47.077Z",
-      "userEmail": "studyhub2026admin@gmail.com"
+      "timestamp": "2026-11-06T12:49:47.077Z"
     },
     {
-      "timestamp": "2026-11-06T12:50:08.812Z",
+      "message": "প্রিয় Diptanshu Mazumder, অ্যাডমিন আপনার আবেদন অনুমোদন করেছেন। আপনি এখন স্টাডি হাবের সমস্ত ফিচার ব্যবহার করতে পারবেন।",
       "userEmail": "mazumderdiptanshu753@gmail.com",
+      "isRead": false,
       "id": "notif-1793969408812-xerll8y9w",
-      "type": "info",
-      "message": "প্রিয় Diptanshu Mazumder, অ্যাডমিন আপনার আবেদন অনুমোদন করেছেন। আপনি এখন স্টাডি হাবের সমস্ত ফিচার ব্যবহার করতে পারবেন।",
+      "timestamp": "2026-11-06T12:50:08.812Z",
       "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট অনুমোদিত হয়েছে 🎉",
-      "isRead": false
+      "type": "info"
     },
     {
-      "type": "info",
       "message": "প্রিয় Diptanshu Mazumder, অ্যাডমিন আপনার আবেদন অনুমোদন করেছেন। আপনি এখন স্টাডি হাবের সমস্ত ফিচার ব্যবহার করতে পারবেন।",
-      "timestamp": "2026-11-06T12:51:53.835Z",
       "userEmail": "mazumderdiptanshu753@gmail.com",
       "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট অনুমোদিত হয়েছে 🎉",
-      "id": "notif-1793969513835-0lpp0yqko",
-      "isRead": false
+      "timestamp": "2026-11-06T12:51:53.835Z",
+      "type": "info",
+      "isRead": false,
+      "id": "notif-1793969513835-0lpp0yqko"
     },
     {
+      "timestamp": "2026-11-06T12:57:31.816Z",
+      "id": "notif-1793969851816-iyh2agutt",
+      "isRead": false,
       "message": "\"Anwit Chaki\" (anwitchaki@gmail.com) স্টাডি হাবে যুক্ত হতে আবেদন করেছেন। অ্যাডমিন প্যানেল থেকে অনুমোদন করুন।",
       "userEmail": "studyhub2026admin@gmail.com",
-      "timestamp": "2026-11-06T12:57:31.816Z",
       "title": "নতুন শিক্ষার্থী সাইন-আপ আবেদন 🔔",
-      "id": "notif-1793969851816-iyh2agutt",
-      "type": "info",
-      "isRead": false
+      "type": "info"
     },
     {
-      "type": "info",
-      "id": "notif-1793969868371-ffrzq68px",
-      "message": "প্রিয় Anwit Chaki, অ্যাডমিন আপনার আবেদন অনুমোদন করেছেন। আপনি এখন স্টাডি হাবের সমস্ত ফিচার ব্যবহার করতে পারবেন।",
-      "userEmail": "anwitchaki@gmail.com",
-      "timestamp": "2026-11-06T12:57:48.371Z",
       "isRead": false,
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট অনুমোদিত হয়েছে 🎉"
+      "id": "notif-1793969868371-ffrzq68px",
+      "timestamp": "2026-11-06T12:57:48.371Z",
+      "type": "info",
+      "message": "প্রিয় Anwit Chaki, অ্যাডমিন আপনার আবেদন অনুমোদন করেছেন। আপনি এখন স্টাডি হাবের সমস্ত ফিচার ব্যবহার করতে পারবেন।",
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট অনুমোদিত হয়েছে 🎉",
+      "userEmail": "anwitchaki@gmail.com"
     },
     {
+      "isRead": false,
+      "message": "Your password recovery OTP verification code is: 419097. Valid for 10 minutes.",
       "type": "info",
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "message": "Your password recovery OTP verification code is: 419097. Valid for 10 minutes.",
-      "isRead": false,
       "timestamp": "2026-11-06T14:17:59.857Z",
       "id": "notif-1793974679857-mali1k1jb",
       "title": "🔑 Password Recovery OTP"
     },
     {
-      "type": "info",
-      "isRead": false,
-      "message": "Your password recovery OTP verification code is: 687874. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
       "timestamp": "2026-11-06T14:38:33.270Z",
-      "id": "notif-1793975913270-9hfm3igd4",
+      "message": "Your password recovery OTP verification code is: 687874. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "title": "🔑 Password Recovery OTP"
+      "title": "🔑 Password Recovery OTP",
+      "isRead": false,
+      "id": "notif-1793975913270-9hfm3igd4",
+      "type": "info"
     },
     {
+      "message": "Your password recovery OTP verification code is: 950070. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
       "type": "info",
-      "isRead": false,
       "timestamp": "2026-11-07T02:12:19.805Z",
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "message": "Your password recovery OTP verification code is: 950070. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
       "title": "🔑 Password Recovery OTP",
+      "isRead": false,
       "id": "notif-1794017539805-m27nin5rw"
     },
     {
-      "timestamp": "2026-11-07T02:16:54.894Z",
-      "title": "🔑 Password Recovery OTP",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
       "message": "Your password recovery OTP verification code is: 436626. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "title": "🔑 Password Recovery OTP",
       "isRead": false,
       "id": "notif-1794017814894-wdfkg7fwj",
-      "type": "info"
+      "type": "info",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
+      "timestamp": "2026-11-07T02:16:54.894Z"
     },
     {
-      "message": "Your password recovery OTP verification code is: 495103. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "timestamp": "2026-11-07T07:35:35.253Z",
+      "type": "info",
       "title": "🔑 Password Recovery OTP",
-      "isRead": false,
+      "userEmail": "mazumderdiptanshu753@gmail.com",
       "id": "notif-1794036935253-e3y0hwn8q",
-      "type": "info",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-07T07:35:35.253Z"
-    },
-    {
-      "timestamp": "2026-11-07T07:35:55.525Z",
-      "title": "🔑 Password Recovery OTP",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "type": "info",
-      "id": "notif-1794036955525-atze7lgfr",
-      "message": "Your password recovery OTP verification code is: 553178. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "message": "Your password recovery OTP verification code is: 495103. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
       "isRead": false
     },
     {
-      "isRead": false,
-      "timestamp": "2026-11-07T07:36:34.596Z",
-      "title": "🔑 Password Recovery OTP",
-      "id": "notif-1794036994596-nbiwey48g",
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "type": "info",
-      "message": "Your password recovery OTP verification code is: 236288. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes)."
-    },
-    {
-      "message": "প্রিয় Rahul Das, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: rahul.test.student@gmail.com এবং পাসওয়ার্ড: J6WQDXHP",
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
-      "type": "info",
-      "userEmail": "rahul.test.student@gmail.com",
-      "timestamp": "2026-11-07T08:03:33.145Z",
+      "timestamp": "2026-11-07T07:35:55.525Z",
       "isRead": false,
-      "id": "notif-1794038613145-zh3a70qs1"
-    },
-    {
-      "id": "notif-1794038613244-zao2jql5c",
-      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
-      "isRead": false,
-      "timestamp": "2026-11-07T08:03:33.245Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "message": "\"Rahul Das\" (rahul.test.student@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
+      "title": "🔑 Password Recovery OTP",
+      "message": "Your password recovery OTP verification code is: 553178. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "id": "notif-1794036955525-atze7lgfr",
       "type": "info"
     },
     {
-      "id": "notif-1794038973582-wwps49alc",
       "isRead": false,
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
-      "message": "প্রিয় Priya Sharma, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: priya.test.student@gmail.com এবং পাসওয়ার্ড: 0NBS7Z36",
+      "message": "Your password recovery OTP verification code is: 236288. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
       "type": "info",
-      "userEmail": "priya.test.student@gmail.com",
-      "timestamp": "2026-11-07T08:09:33.582Z"
+      "id": "notif-1794036994596-nbiwey48g",
+      "title": "🔑 Password Recovery OTP",
+      "timestamp": "2026-11-07T07:36:34.596Z",
+      "userEmail": "mazumderdiptanshu753@gmail.com"
     },
     {
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
+      "timestamp": "2026-11-07T08:03:33.145Z",
       "type": "info",
-      "id": "notif-1794038973673-xrqf682ei",
+      "message": "প্রিয় Rahul Das, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: rahul.test.student@gmail.com এবং পাসওয়ার্ড: J6WQDXHP",
+      "userEmail": "rahul.test.student@gmail.com",
+      "id": "notif-1794038613145-zh3a70qs1",
+      "isRead": false
+    },
+    {
+      "timestamp": "2026-11-07T08:03:33.245Z",
+      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
+      "userEmail": "studyhub2026admin@gmail.com",
+      "isRead": false,
+      "type": "info",
+      "message": "\"Rahul Das\" (rahul.test.student@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
+      "id": "notif-1794038613244-zao2jql5c"
+    },
+    {
+      "userEmail": "priya.test.student@gmail.com",
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
+      "timestamp": "2026-11-07T08:09:33.582Z",
+      "type": "info",
+      "message": "প্রিয় Priya Sharma, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: priya.test.student@gmail.com এবং পাসওয়ার্ড: 0NBS7Z36",
+      "isRead": false,
+      "id": "notif-1794038973582-wwps49alc"
+    },
+    {
+      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
       "isRead": false,
       "message": "\"Priya Sharma\" (priya.test.student@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
-      "timestamp": "2026-11-07T08:09:33.673Z",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀"
-    },
-    {
-      "timestamp": "2026-11-08T11:16:56.186Z",
-      "isRead": false,
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "id": "notif-1794136616186-hxwljtgjr",
       "type": "info",
-      "message": "প্রিয় Diptanshu Mazumder, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: mazumderdiptanshu753@gmail.com এবং পাসওয়ার্ড: WGWRFDIS"
-    },
-    {
-      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
-      "message": "\"Diptanshu Mazumder\" (mazumderdiptanshu753@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
       "userEmail": "studyhub2026admin@gmail.com",
-      "id": "notif-1794136617592-pfw8h0ci1",
-      "timestamp": "2026-11-08T11:16:57.592Z",
-      "isRead": false,
-      "type": "info"
+      "id": "notif-1794038973673-xrqf682ei",
+      "timestamp": "2026-11-07T08:09:33.673Z"
     },
     {
+      "isRead": false,
+      "id": "notif-1794136616186-hxwljtgjr",
+      "timestamp": "2026-11-08T11:16:56.186Z",
+      "type": "info",
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
+      "message": "প্রিয় Diptanshu Mazumder, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: mazumderdiptanshu753@gmail.com এবং পাসওয়ার্ড: WGWRFDIS",
+      "userEmail": "mazumderdiptanshu753@gmail.com"
+    },
+    {
+      "message": "\"Diptanshu Mazumder\" (mazumderdiptanshu753@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
+      "type": "info",
+      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
+      "isRead": false,
+      "timestamp": "2026-11-08T11:16:57.592Z",
+      "id": "notif-1794136617592-pfw8h0ci1",
+      "userEmail": "studyhub2026admin@gmail.com"
+    },
+    {
+      "isRead": false,
+      "type": "info",
+      "timestamp": "2026-11-08T11:18:34.523Z",
       "id": "notif-1794136714523-n6sxozq0t",
       "title": "🔑 Password Recovery OTP",
-      "isRead": false,
-      "message": "Your password recovery OTP verification code is: 840889. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
-      "type": "info",
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-08T11:18:34.523Z"
+      "message": "Your password recovery OTP verification code is: 840889. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes)."
     },
     {
-      "id": "notif-1794136859434-qrsrwrj9r",
-      "title": "🔑 Password Recovery OTP",
       "isRead": false,
       "userEmail": "mazumderdiptanshu753@gmail.com",
       "timestamp": "2026-11-08T11:20:59.434Z",
+      "id": "notif-1794136859434-qrsrwrj9r",
+      "type": "info",
       "message": "Your password recovery OTP verification code is: 250035. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "title": "🔑 Password Recovery OTP"
+    },
+    {
+      "timestamp": "2026-11-08T11:21:07.398Z",
+      "userEmail": "teststudent9928@gmail.com",
+      "message": "প্রিয় Test Student, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: teststudent9928@gmail.com এবং পাসওয়ার্ড: 2X99PKC7",
+      "id": "notif-1794136867398-3etmtk5jw",
+      "isRead": false,
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
       "type": "info"
     },
     {
-      "type": "info",
       "isRead": false,
-      "timestamp": "2026-11-08T11:21:07.398Z",
-      "userEmail": "teststudent9928@gmail.com",
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
-      "id": "notif-1794136867398-3etmtk5jw",
-      "message": "প্রিয় Test Student, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: teststudent9928@gmail.com এবং পাসওয়ার্ড: 2X99PKC7"
-    },
-    {
-      "type": "info",
-      "message": "\"Test Student\" (teststudent9928@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
-      "timestamp": "2026-11-08T11:21:07.502Z",
+      "userEmail": "studyhub2026admin@gmail.com",
       "id": "notif-1794136867502-o69rby0w3",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "isRead": false,
-      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀"
-    },
-    {
-      "message": "Your password recovery OTP verification code is: 986090. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
-      "isRead": false,
-      "id": "notif-1794137681389-22ru45pm2",
-      "type": "info",
-      "title": "🔑 Password Recovery OTP",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "timestamp": "2026-11-08T11:34:41.389Z"
-    },
-    {
-      "message": "Your password recovery OTP verification code is: 309786. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
-      "id": "notif-1794137703324-mwsi3a4dx",
-      "type": "info",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "isRead": false,
-      "timestamp": "2026-11-08T11:35:03.324Z",
-      "title": "🔑 Password Recovery OTP"
-    },
-    {
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
-      "id": "notif-1794137710940-z3hxssqfv",
-      "timestamp": "2026-11-08T11:35:10.940Z",
-      "type": "info",
-      "isRead": false,
-      "userEmail": "student_test_verify@gmail.com",
-      "message": "প্রিয় Test Student, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: student_test_verify@gmail.com এবং পাসওয়ার্ড: SJMCU1ES"
-    },
-    {
-      "isRead": false,
-      "timestamp": "2026-11-08T11:35:11.011Z",
-      "id": "notif-1794137711011-hmhwfjul7",
-      "userEmail": "studyhub2026admin@gmail.com",
+      "message": "\"Test Student\" (teststudent9928@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
       "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
       "type": "info",
-      "message": "\"Test Student\" (student_test_verify@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।"
+      "timestamp": "2026-11-08T11:21:07.502Z"
     },
     {
-      "message": "Your password recovery OTP verification code is: 425618. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
+      "id": "notif-1794137681389-22ru45pm2",
+      "timestamp": "2026-11-08T11:34:41.389Z",
+      "isRead": false,
+      "title": "🔑 Password Recovery OTP",
       "type": "info",
+      "message": "Your password recovery OTP verification code is: 986090. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes)."
+    },
+    {
+      "type": "info",
+      "message": "Your password recovery OTP verification code is: 309786. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "userEmail": "studyhub2026admin@gmail.com",
+      "title": "🔑 Password Recovery OTP",
+      "isRead": false,
+      "id": "notif-1794137703324-mwsi3a4dx",
+      "timestamp": "2026-11-08T11:35:03.324Z"
+    },
+    {
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
+      "type": "info",
+      "id": "notif-1794137710940-z3hxssqfv",
+      "timestamp": "2026-11-08T11:35:10.940Z",
+      "userEmail": "student_test_verify@gmail.com",
+      "message": "প্রিয় Test Student, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: student_test_verify@gmail.com এবং পাসওয়ার্ড: SJMCU1ES",
+      "isRead": false
+    },
+    {
+      "id": "notif-1794137711011-hmhwfjul7",
+      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
+      "type": "info",
+      "userEmail": "studyhub2026admin@gmail.com",
+      "message": "\"Test Student\" (student_test_verify@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
+      "timestamp": "2026-11-08T11:35:11.011Z",
+      "isRead": false
+    },
+    {
+      "type": "info",
+      "title": "🔑 Password Recovery OTP",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
       "id": "notif-1794137910377-uxkxd44d6",
       "timestamp": "2026-11-08T11:38:30.377Z",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "isRead": false,
-      "title": "🔑 Password Recovery OTP"
+      "message": "Your password recovery OTP verification code is: 425618. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "isRead": false
     },
     {
+      "title": "🔑 Password Recovery OTP",
       "isRead": false,
-      "type": "info",
-      "message": "Your password recovery OTP verification code is: 205374. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
       "id": "notif-1794138210285-tyt0vealu",
+      "type": "info",
+      "timestamp": "2026-11-08T11:43:30.285Z",
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "title": "🔑 Password Recovery OTP",
-      "timestamp": "2026-11-08T11:43:30.285Z"
+      "message": "Your password recovery OTP verification code is: 205374. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes)."
     },
     {
-      "message": "Your password recovery OTP verification code is: 784031. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "timestamp": "2026-11-08T11:43:59.218Z",
       "type": "info",
-      "id": "notif-1794138239218-h6ghunoux",
       "userEmail": "mazumderdiptanshu753@gmail.com",
       "title": "🔑 Password Recovery OTP",
-      "timestamp": "2026-11-08T11:43:59.218Z",
+      "message": "Your password recovery OTP verification code is: 784031. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "isRead": false,
+      "id": "notif-1794138239218-h6ghunoux"
+    },
+    {
+      "isRead": false,
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
+      "id": "notif-1794138283794-xzcjrg1qg",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
+      "timestamp": "2026-11-08T11:44:43.794Z",
+      "type": "info",
+      "message": "প্রিয় Diptanshu Mazumder, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: mazumderdiptanshu753@gmail.com এবং পাসওয়ার্ড: I17MNYAV"
+    },
+    {
+      "userEmail": "studyhub2026admin@gmail.com",
+      "isRead": false,
+      "timestamp": "2026-11-08T11:44:44.042Z",
+      "type": "info",
+      "message": "\"Diptanshu Mazumder\" (mazumderdiptanshu753@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
+      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
+      "id": "notif-1794138284042-7eyd1r7ue"
+    },
+    {
+      "type": "info",
+      "title": "🔑 Password Recovery OTP",
+      "id": "notif-1794150834379-126tnb2fp",
+      "timestamp": "2026-11-08T15:13:54.379Z",
+      "message": "Your password recovery OTP verification code is: 598710. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "isRead": false,
+      "userEmail": "mazumderdiptanshu753@gmail.com"
+    },
+    {
+      "title": "🔑 Password Recovery OTP",
+      "timestamp": "2026-11-08T15:44:21.404Z",
+      "type": "info",
+      "id": "notif-1794152661404-9kehonnpr",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
+      "message": "Your password recovery OTP verification code is: 204618. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
       "isRead": false
     },
     {
       "userEmail": "mazumderdiptanshu753@gmail.com",
-      "isRead": false,
-      "timestamp": "2026-11-08T11:44:43.794Z",
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
-      "id": "notif-1794138283794-xzcjrg1qg",
-      "message": "প্রিয় Diptanshu Mazumder, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: mazumderdiptanshu753@gmail.com এবং পাসওয়ার্ড: I17MNYAV",
-      "type": "info"
-    },
-    {
-      "type": "info",
-      "message": "\"Diptanshu Mazumder\" (mazumderdiptanshu753@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
-      "isRead": false,
-      "id": "notif-1794138284042-7eyd1r7ue",
-      "userEmail": "studyhub2026admin@gmail.com",
-      "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
-      "timestamp": "2026-11-08T11:44:44.042Z"
-    },
-    {
-      "title": "🔑 Password Recovery OTP",
-      "message": "Your password recovery OTP verification code is: 598710. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
-      "id": "notif-1794150834379-126tnb2fp",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "isRead": false,
-      "timestamp": "2026-11-08T15:13:54.379Z",
-      "type": "info"
-    },
-    {
-      "message": "Your password recovery OTP verification code is: 204618. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
-      "type": "info",
-      "title": "🔑 Password Recovery OTP",
-      "isRead": false,
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "id": "notif-1794152661404-9kehonnpr",
-      "timestamp": "2026-11-08T15:44:21.404Z"
-    },
-    {
-      "type": "info",
+      "timestamp": "2026-11-08T15:50:18.634Z",
       "message": "Your password recovery OTP verification code is: 213054. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
-      "title": "🔑 Password Recovery OTP",
-      "isRead": false,
-      "userEmail": "mazumderdiptanshu753@gmail.com",
       "id": "notif-1794153018634-vhjn8mj1p",
-      "timestamp": "2026-11-08T15:50:18.634Z"
+      "isRead": false,
+      "title": "🔑 Password Recovery OTP",
+      "type": "info"
     },
     {
+      "type": "info",
+      "title": "🔑 Password Recovery OTP",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
       "timestamp": "2026-11-08T15:50:47.694Z",
-      "title": "🔑 Password Recovery OTP",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
-      "isRead": false,
       "id": "notif-1794153047694-st7tpej6a",
-      "type": "info",
-      "message": "Your password recovery OTP verification code is: 130590. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes)."
+      "message": "Your password recovery OTP verification code is: 130590. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "isRead": false
     },
     {
-      "id": "notif-1794153590050-1qw5t5gsz",
-      "isRead": false,
       "title": "🔑 Password Recovery OTP",
-      "timestamp": "2026-11-08T15:59:50.050Z",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
       "type": "info",
-      "message": "Your password recovery OTP verification code is: 486952. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes)."
+      "id": "notif-1794153590050-1qw5t5gsz",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
+      "message": "Your password recovery OTP verification code is: 486952. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "isRead": false,
+      "timestamp": "2026-11-08T15:59:50.050Z"
     },
     {
-      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
+      "type": "info",
+      "id": "notif-1794397964944-xanyta2rp",
       "timestamp": "2026-11-11T11:52:44.944Z",
-      "userEmail": "mazumderdiptanshu753@gmail.com",
+      "isRead": false,
       "message": "প্রিয় dip, আপনার রেজিস্ট্রেশন সম্পন্ন হয়েছে। আপনার আইডি: mazumderdiptanshu753@gmail.com এবং পাসওয়ার্ড: AMDEZLII",
-      "type": "info",
-      "isRead": false,
-      "id": "notif-1794397964944-xanyta2rp"
+      "title": "স্টাডি হাবে স্বাগতম! আপনার অ্যাকাউন্ট সক্রিয় হয়েছে 🎉"
     },
     {
-      "isRead": false,
-      "type": "info",
-      "timestamp": "2026-11-11T11:52:46.420Z",
-      "id": "notif-1794397966420-5q2j5r20e",
-      "userEmail": "studyhub2026admin@gmail.com",
       "title": "নতুন শিক্ষার্থী স্বয়ংক্রিয়ভাবে সক্রিয় হয়েছে 🚀",
-      "message": "\"dip\" (mazumderdiptanshu753@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।"
-    }
-  ],
-  "accessRequests": [
-    {
-      "message": "",
-      "emailSent": true,
-      "targetExam": "Govt Job Prep (BCS / Bank)",
-      "phone": "",
-      "reviewedBy": "studyhub2026admin@gmail.com",
-      "createdAt": "2026-11-06T12:57:31.550Z",
-      "id": "req-1793969851550-m4e3qb",
-      "email": "anwitchaki@gmail.com",
-      "fullName": "Anwit Chaki",
-      "reviewedAt": "2026-11-06T12:57:47.635Z",
-      "password": "WNHU5ZHV",
-      "institution": "Birnagar",
-      "status": "approved",
-      "preferredSubject": "Mathematics"
+      "type": "info",
+      "id": "notif-1794397966420-5q2j5r20e",
+      "timestamp": "2026-11-11T11:52:46.420Z",
+      "message": "\"dip\" (mazumderdiptanshu753@gmail.com) স্বয়ংক্রিয়ভাবে স্টাডি হাবে যুক্ত হয়েছেন (অ্যাডমিন অনুমোদনের প্রয়োজন ছাড়াই)।",
+      "userEmail": "studyhub2026admin@gmail.com",
+      "isRead": false
     },
     {
-      "preferredSubject": "Mathematics",
-      "fullName": "Test Student",
-      "id": "req-1794136864991-x9505b",
-      "email": "teststudent9928@gmail.com",
-      "message": "",
-      "institution": "Test School",
-      "reviewedAt": "2026-11-08T11:21:04.991Z",
-      "status": "approved",
-      "password": "2X99PKC7",
-      "createdAt": "2026-11-08T11:21:04.991Z",
-      "reviewedBy": "System (Instant Auto-Activation)",
-      "phone": "9876543210",
-      "targetExam": "Class 10"
-    },
-    {
-      "targetExam": "General Studies",
-      "id": "req-1794137708301-6jv1tl",
-      "message": "",
-      "email": "student_test_verify@gmail.com",
-      "reviewedBy": "System (Instant Auto-Activation)",
-      "institution": "Dhaka College",
-      "reviewedAt": "2026-11-08T11:35:08.301Z",
-      "preferredSubject": "Mathematics",
-      "fullName": "Test Student",
-      "phone": "01700000000",
-      "createdAt": "2026-11-08T11:35:08.301Z",
-      "status": "approved",
-      "password": "SJMCU1ES"
+      "id": "notif-1794505134303-pcnmx2mac",
+      "title": "🔑 Password Recovery OTP",
+      "message": "Your password recovery OTP verification code is: 103767. Sent from studyhub2026admin@gmail.com (Valid for 10 minutes).",
+      "type": "info",
+      "userEmail": "mazumderdiptanshu753@gmail.com",
+      "isRead": false,
+      "timestamp": "2026-11-12T17:38:54.303Z"
     }
   ],
+  "accessRequests": [],
   "settings": {
-    "adminGmailAppPasswordUpdatedAt": "2026-11-07T07:35:52.717Z",
+    "maintenanceMode": false,
+    "smsSettingsUpdatedAt": "2026-11-13T18:18:02.796Z",
+    "adminGmailAppPasswordUpdatedAt": "2026-11-13T18:22:01.010Z",
+    "twilioAuthToken": "d9592c1268d9a2971c9cd8969bcc9def",
     "adminGmailAppPassword": "gfsk kwdd zuws txts",
-    "maintenanceMode": false
+    "twilioAccountSid": "ACfbfd7e804d28a04eeaa3c0c4835958bf",
+    "twilioPhoneNumber": "+17372508034"
   },
   "systemSettings": {
     "app_version": {
@@ -838,5 +435,8 @@
       "latestVersion": "2.7.0",
       "changelogEn": ""
     }
+  },
+  "appVersion": {
+    "version": "2.6.0"
   }
 }

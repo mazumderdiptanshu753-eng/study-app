@@ -17,11 +17,18 @@ import {
   ArrowLeft,
   GraduationCap,
   Copy,
-  Check
+  Check,
+  FileDown
 } from "lucide-react";
 import { StudyNote, Subject, Flashcard } from "../types";
 import { Language, TRANSLATIONS } from "../lib/translations";
 import { ThemeConfig } from "../lib/themes";
+import { exportStudyNoteToPdf } from "../lib/notePdfExport";
+import {
+  saveStudyNoteOffline,
+  getOfflineNotes,
+  OFFLINE_VAULT_EVENT,
+} from "../lib/offlineVault";
 
 interface NotesManagerProps {
   notes: StudyNote[];
@@ -74,8 +81,37 @@ export default function NotesManager({
   // Custom study tool tab state
   const [activeStudyTab, setActiveStudyTab] = useState<"content" | "summary" | "flashcards">("content");
 
-  // Share note / Copying state
+  // Share note / Copying / PDF Export / Offline Vault state
   const [copiedNoteId, setCopiedNoteId] = useState<string | null>(null);
+  const [isExportingPdf, setIsExportingPdf] = useState(false);
+  const [exportedNoteId, setExportedNoteId] = useState<string | null>(null);
+  const [offlineNoteIds, setOfflineNoteIds] = useState<Set<string>>(new Set());
+  const [savingOfflineNoteId, setSavingOfflineNoteId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const syncOfflineIds = async () => {
+      try {
+        const saved = await getOfflineNotes();
+        setOfflineNoteIds(new Set(saved.map((n) => n.id)));
+      } catch {}
+    };
+    syncOfflineIds();
+    window.addEventListener(OFFLINE_VAULT_EVENT, syncOfflineIds);
+    return () => window.removeEventListener(OFFLINE_VAULT_EVENT, syncOfflineIds);
+  }, []);
+
+  const handleSaveNoteOffline = async (note: StudyNote) => {
+    if (savingOfflineNoteId) return;
+    setSavingOfflineNoteId(note.id);
+    try {
+      await saveStudyNoteOffline(note);
+      setOfflineNoteIds((prev) => new Set(prev).add(note.id));
+    } catch (err) {
+      console.error("Failed to save note offline:", err);
+    } finally {
+      setSavingOfflineNoteId(null);
+    }
+  };
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -149,6 +185,26 @@ export default function NotesManager({
     navigator.clipboard.writeText(serialized);
     setCopiedNoteId(note.id);
     setTimeout(() => setCopiedNoteId(null), 2000);
+  };
+
+  const handleExportPdf = async (note: StudyNote) => {
+    if (isExportingPdf) return;
+    setIsExportingPdf(true);
+    try {
+      const subjectLabel = note.subject === "Mathematics" ? t.mathSubject : note.subject;
+      await exportStudyNoteToPdf(note, lang, subjectLabel);
+      setExportedNoteId(note.id);
+      setTimeout(() => setExportedNoteId(null), 2500);
+    } catch (err) {
+      console.error("Failed to export study note PDF:", err);
+      alert(
+        lang === "bn"
+          ? "নোটটি পিডিএফ হিসেবে এক্সপোর্ট করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।"
+          : "Failed to export study note as PDF. Please try again."
+      );
+    } finally {
+      setIsExportingPdf(false);
+    }
   };
 
   const handleImportNote = () => {
@@ -305,14 +361,28 @@ export default function NotesManager({
                     {copiedNoteId === note.id ? <Check className="h-3 w-3 text-emerald-500" /> : <Share2 className="h-3 w-3" />}
                   </button>
                   <button
+                    type="button"
                     onClick={(e) => {
                       e.stopPropagation();
-                      alert(lang === "bn" ? "নোটটি অফলাইনে সেভ করা হয়েছে!" : "Note saved for offline access!");
+                      handleSaveNoteOffline(note);
                     }}
-                    title={lang === "bn" ? "অফলাইনে সেভ করুন" : "Save Offline"}
-                    className="p-1 text-slate-500 hover:text-teal-600 hover:bg-slate-50 rounded-sm cursor-pointer"
+                    disabled={savingOfflineNoteId === note.id}
+                    title={
+                      offlineNoteIds.has(note.id)
+                        ? lang === "bn" ? "অফলাইনে সেভ করা আছে" : "Saved Offline"
+                        : lang === "bn" ? "অফলাইনে সেভ করুন" : "Save Offline"
+                    }
+                    className={`p-1 rounded-sm cursor-pointer ${
+                      offlineNoteIds.has(note.id)
+                        ? "text-emerald-600 bg-emerald-50"
+                        : "text-slate-500 hover:text-teal-600 hover:bg-slate-50"
+                    }`}
                   >
-                    <DownloadCloud className="h-3 w-3" />
+                    {offlineNoteIds.has(note.id) ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      <DownloadCloud className="h-3 w-3" />
+                    )}
                   </button>
                   {role === "Admin" && (
                     <button
@@ -556,23 +626,76 @@ export default function NotesManager({
                 </button>
               </div>
 
-              {/* Note Share code widget */}
-              <button
-                onClick={() => handleShareNote(selectedNote)}
-                className="inline-flex items-center gap-1 rounded-xl border border-indigo-100 bg-white px-3 py-1.5 text-2xs font-bold text-slate-700 transition-all hover:bg-indigo-50 hover:text-indigo-900 cursor-pointer shadow-2xs"
-              >
-                {copiedNoteId === selectedNote.id ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-emerald-500" />
-                    {lang === "bn" ? "শেয়ার কোড কপি হয়েছে!" : "Copied Share Code!"}
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="h-3.5 w-3.5 text-indigo-600" />
-                    {lang === "bn" ? "নোট শেয়ার কোড" : "Share Note Code"}
-                  </>
-                )}
-              </button>
+              {/* Note Export, Offline Save & Share widgets */}
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleSaveNoteOffline(selectedNote)}
+                  disabled={savingOfflineNoteId === selectedNote.id}
+                  className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-2xs font-bold transition-all cursor-pointer shadow-2xs ${
+                    offlineNoteIds.has(selectedNote.id)
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                      : "border-indigo-200 bg-indigo-50 text-indigo-800 hover:bg-indigo-100"
+                  }`}
+                >
+                  {offlineNoteIds.has(selectedNote.id) ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      {lang === "bn" ? "অফলাইনে সেভড" : "Saved Offline"}
+                    </>
+                  ) : (
+                    <>
+                      <DownloadCloud className="h-3.5 w-3.5 text-indigo-700" />
+                      {savingOfflineNoteId === selectedNote.id
+                        ? lang === "bn" ? "সেভ হচ্ছে..." : "Saving..."
+                        : lang === "bn" ? "অফলাইনে সেভ করুন" : "Save Offline"}
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  id="btn-export-note-pdf"
+                  disabled={isExportingPdf}
+                  onClick={() => handleExportPdf(selectedNote)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-teal-200 bg-teal-50 px-3 py-1.5 text-2xs font-bold text-teal-800 transition-all hover:bg-teal-100 hover:border-teal-300 disabled:opacity-60 cursor-pointer shadow-2xs"
+                >
+                  {isExportingPdf ? (
+                    <>
+                      <RefreshCw className="h-3.5 w-3.5 animate-spin text-teal-700" />
+                      {lang === "bn" ? "পিডিএফ তৈরি হচ্ছে..." : "Exporting PDF..."}
+                    </>
+                  ) : exportedNoteId === selectedNote.id ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-600" />
+                      {lang === "bn" ? "পিডিএফ ডাউনলোড হয়েছে!" : "PDF Exported!"}
+                    </>
+                  ) : (
+                    <>
+                      <FileDown className="h-3.5 w-3.5 text-teal-700" />
+                      {lang === "bn" ? "PDF ডাউনলোড" : "Export PDF"}
+                    </>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleShareNote(selectedNote)}
+                  className="inline-flex items-center gap-1 rounded-xl border border-indigo-100 bg-white px-3 py-1.5 text-2xs font-bold text-slate-700 transition-all hover:bg-indigo-50 hover:text-indigo-900 cursor-pointer shadow-2xs"
+                >
+                  {copiedNoteId === selectedNote.id ? (
+                    <>
+                      <Check className="h-3.5 w-3.5 text-emerald-500" />
+                      {lang === "bn" ? "শেয়ার কোড কপি হয়েছে!" : "Copied Share Code!"}
+                    </>
+                  ) : (
+                    <>
+                      <Share2 className="h-3.5 w-3.5 text-indigo-600" />
+                      {lang === "bn" ? "নোট শেয়ার কোড" : "Share Note Code"}
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
               <AnimatePresence mode="wait">

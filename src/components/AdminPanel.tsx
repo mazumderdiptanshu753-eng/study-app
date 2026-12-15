@@ -39,50 +39,16 @@ interface ActivityLog {
 }
 
 export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, onToggleSuspendUser, onDeleteUser, currentUserEmail, theme, currentAppVersion }: AdminPanelProps) {
-  const [users, setUsers] = useState<StudentProfile[]>(propUsers && propUsers.length > 0 ? propUsers : [
-    {
-      fullName: "Study Hub Official Admin",
-      email: "studyhub2026admin@gmail.com",
-      age: "24",
-      institution: "Study Hub Official Administration",
-      grade: "High School",
-      preferredSubject: "Mathematics",
-      registeredAt: "2026-01-01T00:00:00.000Z",
-      avatarUrl: "👑",
-      role: "Admin"
-    },
-    {
-      fullName: "Diptanshu Mazumder",
-      email: "mazumderdiptanshu753@gmail.com",
-      age: "20",
-      institution: "Ranaghat",
-      grade: "High School",
-      preferredSubject: "Mathematics",
-      registeredAt: "2026-11-06T12:50:08.577Z",
-      avatarUrl: "🎓",
-      role: "Student"
-    },
-    {
-      fullName: "Anwit Chaki",
-      email: "anwitchaki@gmail.com",
-      age: "20",
-      institution: "Birnagar",
-      grade: "High School",
-      preferredSubject: "Mathematics",
-      registeredAt: "2026-11-06T12:57:48.121Z",
-      avatarUrl: "👑",
-      role: "Admin"
-    }
-  ]);
+  const [users, setUsers] = useState<StudentProfile[]>(propUsers || []);
 
   useEffect(() => {
-    if (propUsers && propUsers.length > 0) {
+    if (propUsers) {
       setUsers(propUsers);
     } else {
       fetch("/api/users")
         .then(res => res.json())
         .then(data => {
-          if (Array.isArray(data) && data.length > 0) {
+          if (Array.isArray(data)) {
             setUsers(data);
           }
         })
@@ -190,6 +156,7 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
         if (data && data.adminGmailAppPassword) {
           setAdminAppPasswordInput(data.adminGmailAppPassword);
         }
+
         if (data && data.adminGmailToken) {
           setGmailTokenAvailable(true);
           if (data.adminGmailUser) setAdminGmailUser(data.adminGmailUser);
@@ -216,8 +183,8 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
       if (res.ok) {
         setAppPasswordSuccessMsg(
           isBengali
-            ? "গুগল অ্যাপ পাসওয়ার্ড সংরক্ষিত হয়েছে! এখন থেকে যেকোনো শিক্ষার্থীর ওটিপি ও অনুমোদন মেইল studyhub2026admin@gmail.com থেকে স্বয়ংক্রিয়ভাবে প্রেরিত হবে।"
-            : "Google App Password saved! OTP and notification emails will now be automatically sent from studyhub2026admin@gmail.com."
+            ? "গুগল অ্যাপ পাসওয়ার্ড সংরক্ষিত হয়েছে! এখন থেকে যেকোনো শিক্ষার্থীর ওটিপি ও অনুমোদন মেইল mazumderdiptanshu753@gmail.com থেকে স্বয়ংক্রিয়ভাবে প্রেরিত হবে।"
+            : "Google App Password saved! OTP and notification emails will now be automatically sent from mazumderdiptanshu753@gmail.com."
         );
       } else {
         alert("Failed to save App Password.");
@@ -228,6 +195,8 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
       setIsSavingAppPassword(false);
     }
   };
+
+
 
   // App Release Update states
   const [newVersion, setNewVersion] = useState("");
@@ -354,7 +323,7 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
       setGmailTokenAvailable(true);
       setAdminGmailUser(user.email || currentUserEmail);
 
-      // Save token to backend so automatic OTP and approval emails send directly from studyhub2026admin@gmail.com
+      // Save token to backend so automatic OTP and approval emails send directly from mazumderdiptanshu753@gmail.com
       try {
         await fetch("/api/admin/save-gmail-token", {
           method: "POST",
@@ -377,7 +346,7 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
 
       if (errCode === "auth/popup-closed-by-user" || errMsg.includes("popup-closed-by-user")) {
         friendlyMsg = isBengali 
-          ? "গুগল সাইন-ইন পপ-আপ উইন্ডোটি বন্ধ করা হয়েছে বা সাইন-ইন সম্পন্ন হয়নি। পুনরায় 'Connect Admin Gmail' এ ক্লিক করে আপনার গুগল অ্যাকাউন্ট (studyhub2026admin@gmail.com) নির্বাচন করুন।"
+          ? "গুগল সাইন-ইন পপ-আপ উইন্ডোটি বন্ধ করা হয়েছে বা সাইন-ইন সম্পন্ন হয়নি। পুনরায় 'Connect Admin Gmail' এ ক্লিক করে আপনার গুগল অ্যাকাউন্ট (mazumderdiptanshu753@gmail.com) নির্বাচন করুন।"
           : "Google Sign-in popup was closed before completing. Please click 'Connect Admin Gmail' again and sign in.";
       } else if (errCode === "auth/popup-blocked" || errMsg.includes("popup-blocked")) {
         friendlyMsg = isBengali
@@ -413,7 +382,7 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
       try {
         await sendStudentApprovalGmail(
           token,
-          currentUserEmail || "studyhub2026admin@gmail.com",
+          currentUserEmail || "mazumderdiptanshu753@gmail.com",
           req.email,
           req.fullName,
           generatedPassword,
@@ -445,8 +414,8 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
         if (emailSentSuccessfully) {
           setApprovalSuccessMsg(
             isBengali
-              ? `🎉 চমৎকার! ${req.fullName}-এর আবেদন অনুমোদিত হয়েছে এবং studyhub2026admin@gmail.com থেকে সরাসরি অফিশিয়াল স্বাগতম ইমেইল পাঠানো হয়েছে! (Password: ${generatedPassword})`
-              : `Success! ${req.fullName}'s request approved and welcome email sent directly from studyhub2026admin@gmail.com via Gmail! (Password: ${generatedPassword})`
+              ? `🎉 চমৎকার! ${req.fullName}-এর আবেদন অনুমোদিত হয়েছে এবং mazumderdiptanshu753@gmail.com থেকে সরাসরি অফিশিয়াল স্বাগতম ইমেইল পাঠানো হয়েছে! (Password: ${generatedPassword})`
+              : `Success! ${req.fullName}'s request approved and welcome email sent directly from mazumderdiptanshu753@gmail.com via Gmail! (Password: ${generatedPassword})`
           );
         } else {
           const mailLinks = getStudentApprovalMailtoLink(req.email, req.fullName, generatedPassword, req.targetExam);
@@ -1434,7 +1403,7 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
                     <div className="flex justify-between py-1 border-b border-slate-200/50 dark:border-slate-800/50">
                       <span className="text-slate-500 font-bold">{isBengali ? "প্রেরক (From Gmail):" : "Sender Email:"}</span>
                       <span className="font-mono text-emerald-600 dark:text-emerald-400 font-black">
-                        studyhub2026admin@gmail.com
+                        mazumderdiptanshu753@gmail.com
                       </span>
                     </div>
                     <div className="flex justify-between py-1">
@@ -1902,7 +1871,7 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
             <div className="p-3.5 rounded-xl bg-slate-500/5 border border-slate-200/60 dark:border-slate-800/60 text-xs space-y-2">
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-slate-500">Official Sender:</span>
-                <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">studyhub2026admin@gmail.com</span>
+                <span className="font-mono font-bold text-indigo-600 dark:text-indigo-400">mazumderdiptanshu753@gmail.com</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="font-semibold text-slate-500">Google Workspace OAuth:</span>
@@ -1996,6 +1965,8 @@ export default function AdminPanel({ lang, users: propUsers, onToggleAdminRole, 
               </div>
             </div>
           </div>
+
+
 
         </motion.div>
       )}

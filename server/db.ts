@@ -59,13 +59,23 @@ function loadLocalDB() {
       console.error("Failed to load local db.json:", e);
     }
   }
-  // Ensure mazumderdiptanshu753@gmail.com is set as Student (dismissed as admin)
-  if (localDB.users) {
-    const dUser = localDB.users.find((u: any) => (u.email || '').trim().toLowerCase() === "mazumderdiptanshu753@gmail.com");
-    if (dUser) {
-      dUser.role = "Student";
-      dUser.avatarUrl = "🎓";
-    }
+  // Ensure official admin exists in users list without deleting registered students
+  if (!Array.isArray(localDB.users)) {
+    localDB.users = [];
+  }
+  if (!localDB.users.some((u: any) => (u.email || '').trim().toLowerCase() === "mazumderdiptanshu753@gmail.com")) {
+    localDB.users.push({
+      fullName: "Diptanshu Mazumder (Official Admin)",
+      email: "mazumderdiptanshu753@gmail.com",
+      age: "24",
+      institution: "Study Hub Official Administration",
+      grade: "High School",
+      preferredSubject: "Mathematics",
+      registeredAt: new Date().toISOString(),
+      avatarUrl: "👑",
+      role: "Admin",
+      isSuspended: false
+    });
   }
   saveLocalDB();
 }
@@ -211,8 +221,31 @@ export async function syncFromFirestore(): Promise<void> {
 
         if (items.length > 0) {
           firestoreEmpty = false;
-          localDB[col.key] = items;
-          console.log(`Synced ${items.length} items for ${col.name} from Firestore.`);
+          if (col.key === "users") {
+            const mergedMap = new Map<string, any>();
+            for (const localUser of (localDB.users || [])) {
+              const key = (localUser?.email || "").trim().toLowerCase();
+              if (key) mergedMap.set(key, localUser);
+            }
+            for (const cloudUser of items) {
+              const key = (cloudUser?.email || "").trim().toLowerCase();
+              if (!key) continue;
+              const prev = mergedMap.get(key);
+              const cloudPwd = typeof cloudUser.password === "string" ? cloudUser.password.trim() : "";
+              const prevPwd = typeof prev?.password === "string" ? prev.password.trim() : "";
+              mergedMap.set(key, {
+                ...(prev || {}),
+                ...cloudUser,
+                email: key,
+                password: cloudPwd || prevPwd || ""
+              });
+            }
+            localDB.users = Array.from(mergedMap.values());
+            console.log(`Merged ${items.length} Firestore users (total ${localDB.users.length}).`);
+          } else {
+            localDB[col.key] = items;
+            console.log(`Synced ${items.length} items for ${col.name} from Firestore.`);
+          }
         }
       } catch (err) {
         console.error(`Error syncing collection ${col.name} from Firestore:`, err);
@@ -381,6 +414,37 @@ export async function initDatabase(): Promise<boolean> {
       client.release();
     }
 
+    // Ensure users table and password/profile columns exist
+    try {
+      await pool.query(`
+        CREATE TABLE IF NOT EXISTS users (
+          email TEXT PRIMARY KEY,
+          "fullName" TEXT,
+          grade TEXT,
+          "preferredSubject" TEXT,
+          "registeredAt" TEXT,
+          "avatarUrl" TEXT,
+          role TEXT,
+          "isSuspended" BOOLEAN DEFAULT FALSE,
+          password TEXT,
+          phone TEXT,
+          age TEXT,
+          institution TEXT,
+          "isEmailVerified" BOOLEAN DEFAULT TRUE
+        )
+      `);
+      await pool.query(`
+        ALTER TABLE users
+        ADD COLUMN IF NOT EXISTS password TEXT,
+        ADD COLUMN IF NOT EXISTS phone TEXT,
+        ADD COLUMN IF NOT EXISTS age TEXT,
+        ADD COLUMN IF NOT EXISTS institution TEXT,
+        ADD COLUMN IF NOT EXISTS "isEmailVerified" BOOLEAN DEFAULT TRUE
+      `);
+    } catch (schemaErr: any) {
+      console.error("Warning ensuring users columns in PG:", schemaErr.message);
+    }
+
     // Create tables
     console.log("Database initialized");
     
@@ -407,8 +471,8 @@ export async function migrateLocalDataToPostgres(): Promise<void> {
       for (const user of localDB.users) {
         if (!user.email) continue;
         await pool.query(`
-          INSERT INTO users (email, "fullName", grade, "preferredSubject", "registeredAt", "avatarUrl", role, "isSuspended")
-          VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+          INSERT INTO users (email, "fullName", grade, "preferredSubject", "registeredAt", "avatarUrl", role, "isSuspended", password, phone, age, institution, "isEmailVerified")
+          VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
           ON CONFLICT (email) DO NOTHING
         `, [
           user.email.trim().toLowerCase(),
@@ -418,7 +482,12 @@ export async function migrateLocalDataToPostgres(): Promise<void> {
           user.registeredAt || new Date().toISOString(),
           user.avatarUrl || '',
           user.role || 'Student',
-          user.isSuspended || false
+          user.isSuspended || false,
+          user.password ? String(user.password).trim() : '',
+          user.phone || '',
+          user.age || '',
+          user.institution || '',
+          user.isEmailVerified !== undefined ? Boolean(user.isEmailVerified) : true
         ]);
       }
     }
@@ -611,8 +680,8 @@ export async function migrateLocalDataToPostgres(): Promise<void> {
 // --- Permanent Admin Accounts ---
 export const PERMANENT_ADMINS = [
   {
-    email: "studyhub2026admin@gmail.com",
-    fullName: "Study Hub Official Administrator",
+    email: "mazumderdiptanshu753@gmail.com",
+    fullName: "Diptanshu Mazumder (Official Admin)",
     grade: "Admin",
     preferredSubject: "Management",
     registeredAt: "2026-01-01T00:00:00.000Z",
@@ -659,22 +728,34 @@ export async function getUsers(): Promise<any[]> {
 export async function saveUser(user: any): Promise<any[]> {
   const normEmail = (user.email || '').trim().toLowerCase();
   const existing = localDB.users.find((u: any) => (u.email || '').trim().toLowerCase() === normEmail);
+  const incomingPassword = typeof user.password === "string" ? user.password.trim() : "";
+  const preservedPassword = incomingPassword || (existing?.password ? String(existing.password).trim() : "");
+
+  const userToSave: any = {
+    ...(existing || {}),
+    ...user,
+    email: normEmail,
+  };
+  if (preservedPassword) {
+    userToSave.password = preservedPassword;
+  }
+
   if (existing) {
-    Object.assign(existing, user);
+    Object.assign(existing, userToSave);
   } else {
-    localDB.users.push(user);
+    localDB.users.push(userToSave);
   }
   saveLocalDB();
 
-  if (user.email) {
-    await writeToFirestore("users", user.email, user);
+  if (normEmail) {
+    await writeToFirestore("users", normEmail, userToSave);
   }
 
   if (pool) {
     try {
       await pool.query(`
-        INSERT INTO users (email, "fullName", grade, "preferredSubject", "registeredAt", "avatarUrl", role, "isSuspended")
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+        INSERT INTO users (email, "fullName", grade, "preferredSubject", "registeredAt", "avatarUrl", role, "isSuspended", password, phone, age, institution, "isEmailVerified")
+        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
         ON CONFLICT (email) 
         DO UPDATE SET 
           "fullName" = EXCLUDED."fullName",
@@ -683,16 +764,26 @@ export async function saveUser(user: any): Promise<any[]> {
           "registeredAt" = EXCLUDED."registeredAt",
           "avatarUrl" = EXCLUDED."avatarUrl",
           role = EXCLUDED.role,
-          "isSuspended" = EXCLUDED."isSuspended"
+          "isSuspended" = EXCLUDED."isSuspended",
+          password = COALESCE(NULLIF(EXCLUDED.password, ''), users.password),
+          phone = COALESCE(NULLIF(EXCLUDED.phone, ''), users.phone),
+          age = COALESCE(NULLIF(EXCLUDED.age, ''), users.age),
+          institution = COALESCE(NULLIF(EXCLUDED.institution, ''), users.institution),
+          "isEmailVerified" = COALESCE(EXCLUDED."isEmailVerified", users."isEmailVerified")
       `, [
         normEmail,
-        user.fullName || '',
-        user.grade || '',
-        user.preferredSubject || '',
-        user.registeredAt || new Date().toISOString(),
-        user.avatarUrl || '',
-        user.role || 'Student',
-        user.isSuspended || false
+        userToSave.fullName || '',
+        userToSave.grade || '',
+        userToSave.preferredSubject || '',
+        userToSave.registeredAt || new Date().toISOString(),
+        userToSave.avatarUrl || '',
+        userToSave.role || 'Student',
+        userToSave.isSuspended || false,
+        userToSave.password || '',
+        userToSave.phone || '',
+        userToSave.age || '',
+        userToSave.institution || '',
+        userToSave.isEmailVerified !== undefined ? Boolean(userToSave.isEmailVerified) : true
       ]);
     } catch (e) {
       console.error("Error saving user to PG, but local backup saved:", e);
@@ -740,7 +831,54 @@ export async function getUserByEmail(email: string): Promise<any | null> {
       console.error("Error fetching user by email from PG:", e);
     }
   }
-  return (localDB.users || []).find((u: any) => (u.email || '').trim().toLowerCase() === normalizedEmail) || null;
+  const localMatch = (localDB.users || []).find((u: any) => (u.email || '').trim().toLowerCase() === normalizedEmail);
+  if (localMatch) return localMatch;
+
+  // Fallback direct lookup in Firestore if not in local cache yet
+  const cleanId = normalizedEmail.replace(/\//g, "_");
+  try {
+    let cloudUser: any = null;
+    if (firestoreDb) {
+      const snap = await firestoreDb.collection("users").doc(cleanId).get();
+      if (snap.exists) cloudUser = snap.data();
+    } else if (firebaseClientDb) {
+      const snap = await firestoreGetDoc(firestoreDoc(firebaseClientDb, "users", cleanId));
+      if (snap.exists()) cloudUser = snap.data();
+    }
+    if (cloudUser) {
+      localDB.users.push(cloudUser);
+      saveLocalDB();
+      return cloudUser;
+    }
+  } catch (e) {
+    console.error("Error fetching user by email from Firestore:", e);
+  }
+  return null;
+}
+
+export async function getUserByPhone(phone: string): Promise<any | null> {
+  if (!phone) return null;
+  const normPhone = phone.trim();
+  const rawDigits = normPhone.replace(/\D/g, '');
+
+  if (pool) {
+    try {
+      const res = await pool.query('SELECT * FROM users');
+      if (res.rows && res.rows.length > 0) {
+        const found = res.rows.find((u: any) => {
+          const uPhone = (u.phone || '').trim();
+          return uPhone === normPhone || (rawDigits && uPhone.replace(/\D/g, '') === rawDigits);
+        });
+        if (found) return found;
+      }
+    } catch (e) {
+      console.error("Error fetching user by phone from PG:", e);
+    }
+  }
+  return (localDB.users || []).find((u: any) => {
+    const uPhone = (u.phone || '').trim();
+    return uPhone === normPhone || (rawDigits && uPhone.replace(/\D/g, '') === rawDigits);
+  }) || null;
 }
 
 // --- Chat Messages Database Queries ---

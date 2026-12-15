@@ -222,7 +222,7 @@ export default function UserManualModal({ isOpen, onClose, lang: appLang }: User
                   Comprehensive Step-by-Step Guide for Students &amp; Administrators
                 </p>
                 <div className="pt-2 flex flex-wrap justify-center gap-4 text-xs font-semibold text-slate-500">
-                  <span>অফিশিয়াল অ্যাডমিন: <strong className="text-indigo-600 dark:text-indigo-400">studyhub2026admin@gmail.com</strong></span>
+                  <span>অফিশিয়াল অ্যাডমিন: <strong className="text-indigo-600 dark:text-indigo-400">mazumderdiptanshu753@gmail.com</strong></span>
                   <span>ডেভেলপার: <strong>Diptanshu Mazumder</strong></span>
                 </div>
               </div>
@@ -280,7 +280,7 @@ export default function UserManualModal({ isOpen, onClose, lang: appLang }: User
                   <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 space-y-1">
                     <h4 className="font-black text-slate-900 dark:text-slate-100">পদক্ষেপ ২: অফিসিয়াল ইমেইল চেক করুন</h4>
                     <p className="text-slate-600 dark:text-slate-300">
-                      সাবমিটের সাথে সাথেই স্টাডি হাবের অফিসিয়াল ইমেইল <code>studyhub2026admin@gmail.com</code> থেকে আপনার ইমেইলে একটি স্বয়ংক্রিয় ওয়েলকাম ইমেইল চলে যাবে যার মধ্যে আপনার <strong>User ID (ইমেইল)</strong> ও একটি <strong>সুরক্ষিত পাসওয়ার্ড</strong> থাকবে। (ইনবক্সে না পেলে স্প্যাম ফোল্ডার চেক করুন)।
+                      সাবমিটের সাথে সাথেই স্টাডি হাবের অফিসিয়াল ইমেইল <code>mazumderdiptanshu753@gmail.com</code> থেকে আপনার ইমেইলে একটি স্বয়ংক্রিয় ওয়েলকাম ইমেইল চলে যাবে যার মধ্যে আপনার <strong>User ID (ইমেইল)</strong> ও একটি <strong>সুরক্ষিত পাসওয়ার্ড</strong> থাকবে। (ইনবক্সে না পেলে স্প্যাম ফোল্ডার চেক করুন)।
                     </p>
                   </div>
                 </div>
@@ -310,7 +310,7 @@ export default function UserManualModal({ isOpen, onClose, lang: appLang }: User
                       <span>পাসওয়ার্ড ভুলে গেলে (OTP)</span>
                     </h4>
                     <p className="text-slate-600 dark:text-slate-300">
-                      "পাসওয়ার্ড ভুলে গেছেন?" অপশনে ক্লিক করে ইমেইল দিলে <code>studyhub2026admin@gmail.com</code> থেকে ৬-সংখ্যার ওটিপি কোড যাবে। ওটিপি যাচাই করলেই পাসওয়ার্ড দৃশ্যমান হবে।
+                      "পাসওয়ার্ড ভুলে গেছেন?" অপশনে ক্লিক করে ইমেইল দিলে <code>mazumderdiptanshu753@gmail.com</code> থেকে ৬-সংখ্যার ওটিপি কোড যাবে। ওটিপি যাচাই করলেই পাসওয়ার্ড দৃশ্যমান হবে।
                     </p>
                   </div>
                 </div>
@@ -326,13 +326,13 @@ export default function UserManualModal({ isOpen, onClose, lang: appLang }: User
                 <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs space-y-1.5">
                   <div className="font-black text-amber-900 dark:text-amber-300 flex items-center gap-1.5">
                     <Shield className="h-4 w-4" />
-                    <span>একমাত্র অফিসিয়াল পার্মানেন্ট অ্যাডমিন: studyhub2026admin@gmail.com</span>
+                    <span>একমাত্র অফিসিয়াল পার্মানেন্ট অ্যাডমিন: mazumderdiptanshu753@gmail.com</span>
                   </div>
                   <p className="text-amber-900/90 dark:text-amber-400">
-                    স্টাডি হাবে শুধুমাত্র <code>studyhub2026admin@gmail.com</code> হলো স্থায়ী প্রধান অ্যাডমিন। অন্য কোনো অ্যাকাউন্ট (যেমন mazumderdiptanshu753@gmail.com) স্থায়ী অ্যাডমিন নয়—তারা সাধারণ শিক্ষার্থী বা ইউজার।
+                    স্টাডি হাবে শুধুমাত্র <code>mazumderdiptanshu753@gmail.com</code> হলো স্থায়ী প্রধান অ্যাডমিন। অন্য কোনো অ্যাকাউন্ট (যেমন mazumderdiptanshu753@gmail.com) স্থায়ী অ্যাডমিন নয়—তারা সাধারণ শিক্ষার্থী বা ইউজার।
                   </p>
                   <p className="text-amber-900/90 dark:text-amber-400 font-semibold pt-1">
-                    🔒 <strong>বিশেষ অ্যাডমিন লগইন কোড:</strong> শুধুমাত্র <code>studyhub2026admin@gmail.com</code> লিখলেই বিশেষ অ্যাডমিন পাসকোড ফিল্ড কার্যকর হয় (মাস্টার কোড: <strong>7530</strong>)।
+                    🔒 <strong>বিশেষ অ্যাডমিন লগইন কোড:</strong> শুধুমাত্র <code>mazumderdiptanshu753@gmail.com</code> লিখলেই বিশেষ অ্যাডমিন পাসকোড ফিল্ড কার্যকর হয় (মাস্টার কোড: <strong>7530</strong>)।
                   </p>
                 </div>
               </section>
@@ -390,7 +390,7 @@ export default function UserManualModal({ isOpen, onClose, lang: appLang }: User
               {/* Footer attribution */}
               <div className="pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400 space-y-1">
                 <p>
-                  Official Inquiries: <span className="font-mono text-indigo-600 dark:text-indigo-400 font-bold">studyhub2026admin@gmail.com</span>
+                  Official Inquiries: <span className="font-mono text-indigo-600 dark:text-indigo-400 font-bold">mazumderdiptanshu753@gmail.com</span>
                 </p>
                 <p className="text-[11px]">
                   Developed by <strong>DIPTANSHU MAZUMDER</strong>
